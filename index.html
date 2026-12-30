@@ -11,7 +11,7 @@
 #hud{position:absolute;inset:81px 28px auto;display:none;align-items:center;justify-content:space-between;gap:15px;pointer-events:none}.hud-box{background:#fff7e8ed;border:1px solid #fff8dd;border-bottom:4px solid #d5cbb2;border-radius:17px;padding:12px 15px;box-shadow:0 5px 18px #0c4d4c20;min-width:122px}.hud-label{font-size:11px;letter-spacing:.12em;color:#56757a;font-weight:900}.hearts{display:flex;gap:5px;margin-top:3px}.health{width:24px;height:19px;border-radius:50%;border:3px solid #f06850;background:#fff4dc;box-shadow:0 2px 0 #ad483c,inset 0 0 0 2px #ffb7a6;transform:rotate(-9deg)}.health.off{border-color:#adb9b5;background:#d0d9d3;box-shadow:0 2px 0 #9faeaa,inset 0 0 0 2px #c2cdc8}.center-hud{width:min(43vw,470px);background:#173e46d9;color:white;border:1px solid #f8fff349;border-radius:18px;padding:10px 16px;backdrop-filter:blur(8px);box-shadow:0 4px 18px #092c3338}.stage-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:15px}.stage-num{font-size:11px;letter-spacing:.12em;color:#89e0d6}.progress{height:8px;border-radius:8px;background:#ffffff36;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#6ad2c8,#f9d26c);border-radius:8px;width:0%;transition:width .1s}.markers{display:flex;justify-content:space-between;gap:5px;margin-top:8px}.markers i{background:#ffffff3a;width:100%;height:4px;border-radius:4px}.markers i.active{background:#ffe19b}.markers i.done{background:#79e4ce}.time{font-size:21px;color:#22424a;font-weight:900;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}.timer-sub{font-size:10px;color:#6d8585;margin-top:2px}
 #banner{position:absolute;top:180px;left:50%;transform:translate(-50%,-10px);opacity:0;transition:.25s ease;pointer-events:none;text-align:center;max-width:90vw;background:#fff6e1ed;color:#22444c;padding:11px 22px;border-radius:50px;box-shadow:0 4px 0 #9dafa2,0 5px 22px #254c4833;font-size:15px;font-weight:900;white-space:nowrap}#banner.visible{opacity:1;transform:translate(-50%,0)}#banner.warn{background:#ffe1ac;color:#934021}#banner.good{background:#d6fff5;color:#146e6b}
 #routeSigns{position:absolute;inset:0;pointer-events:none}.sign{display:none;position:absolute;transform:translate(-50%,-100%);border:3px solid white;color:white;border-radius:10px;padding:8px 15px;box-shadow:0 4px 0 #2449479a,0 6px 12px #153c3c40;text-align:center;white-space:nowrap;font-weight:900;font-size:13px}.sign b{display:block;font-size:24px;line-height:1}.sign.correct{background:#2d9d8c}.sign.wrong{background:#e56e4f}
-#tutorial{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:none;align-items:center;justify-content:center;gap:14px;color:#fff;font-size:13px;text-shadow:0 2px 8px #21464a;background:#173e46b8;border:1px solid #ffffff48;padding:10px 17px;border-radius:15px;backdrop-filter:blur(8px);white-space:nowrap}.key{display:inline-flex;min-width:25px;height:25px;align-items:center;justify-content:center;border-radius:6px;padding:0 6px;color:#1c454d;background:#fff8e9;border-bottom:3px solid #b2c4c3;box-shadow:0 2px 4px #15393932;font-size:12px;font-weight:900}.controls{display:none;position:absolute;inset:auto 16px 18px;justify-content:space-between;pointer-events:none}.control-group{display:flex;align-items:end;gap:9px;pointer-events:auto}.touch{width:58px;height:58px;border-radius:20px;background:#173e46bd;border:2px solid #fff9;border-bottom:5px solid #173e46;color:#fff;font-size:24px;font-weight:900;touch-action:none;user-select:none}.touch.wide{width:67px;font-size:13px}.touch.held{background:#ec745b;transform:translateY(3px)}
+#tutorial{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:none;align-items:center;justify-content:center;gap:14px;color:#fff;font-size:13px;text-shadow:0 2px 8px #21464a;background:#173e46b8;border:1px solid #ffffff48;padding:10px 17px;border-radius:15px;backdrop-filter:blur(8px);white-space:nowrap}.key{display:inline-flex;min-width:25px;height:25px;align-items:center;justify-content:center;border-radius:6px;padding:0 6px;color:#1c454d;background:#fff8e9;border-bottom:3px solid #b2c4c3;box-shadow:0 2px 4px #15393932;font-size:12px;font-weight:900}.controls{display:none;position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));justify-content:space-between;align-items:flex-end;pointer-events:none}.direction-pad{display:block;width:clamp(126px,39vw,166px);height:auto;aspect-ratio:1;pointer-events:auto;touch-action:none;flex:none;cursor:pointer}.lift-control{width:clamp(77px,21vw,98px);height:auto;aspect-ratio:1;display:block;margin:0 4px 7px 0;padding:0;background:none;border:0;border-radius:50%;flex:none;pointer-events:auto;touch-action:none;appearance:none;-webkit-appearance:none}.lift-control:active{transform:none}.lift-control canvas{display:block;width:100%;height:100%;pointer-events:none}@media(max-height:500px) and (orientation:landscape){.direction-pad{width:116px}.lift-control{width:76px}.controls{bottom:max(7px,env(safe-area-inset-bottom))}}
 #overlay{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(20px,5vw,84px);pointer-events:none;background:linear-gradient(90deg,#15474792 0%,#15474746 43%,transparent 72%)}#overlay.hidden{display:none}#panel{position:relative;pointer-events:auto;width:min(440px,100%);max-height:calc(100dvh - 96px);overflow:auto;background:#fff8e9;border:2px solid #fffdf7;border-radius:29px;box-shadow:0 9px 0 #b7c2af,0 24px 60px #143f3e68;padding:clamp(23px,3.5vw,38px);color:#21484e}.menu-tag{display:inline-flex;align-items:center;gap:7px;background:#d3f0e8;color:#287b75;padding:7px 10px;border-radius:30px;font-size:12px;letter-spacing:.09em;font-weight:900}.menu-tag .dot{width:8px;height:8px;background:#2da18e;border-radius:50%}h1{font-size:clamp(44px,5.5vw,74px);line-height:1.02;letter-spacing:-.07em;margin:20px 0 3px;font-weight:1000;color:#196d76;text-shadow:2px 3px 0 #bbe4d9}.en-title{font-size:clamp(24px,3.2vw,40px);line-height:1;letter-spacing:.025em;font-weight:1000;color:#f06a50;text-shadow:1px 2px 0 #f6c5a8}.intro{font-size:15px;line-height:1.7;margin:19px 0 20px;color:#4f6b69;font-weight:650}.control-list{border-top:1px dashed #c5cabe;border-bottom:1px dashed #c5cabe;padding:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:11px 8px;font-size:13px;color:#405b5d}.control-list span{display:flex;align-items:center;gap:4px}.control-list b{font-size:12px;font-weight:750}.primary{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;background:#f36c51;color:#fff;border:0;border-bottom:5px solid #bc4636;border-radius:14px;padding:15px 18px;margin-top:22px;font-size:19px;font-weight:900;box-shadow:0 5px 10px #e676452b}.secondary{background:#d8eee8;color:#275d60;border:0;border-bottom:3px solid #b4d3cb;border-radius:12px;padding:12px 15px;margin-top:10px;width:100%;font-size:15px;font-weight:900}.best{font-size:12px;text-align:center;color:#77918b;margin-top:12px}.menu-foot{font-size:11px;color:#77928b;margin-top:13px;text-align:center}.result-icon{font-size:41px;line-height:1}.result-title{font-size:41px;letter-spacing:-.045em;font-weight:1000;margin:13px 0 5px;color:#216e72}.results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.result-tile{padding:14px 12px;background:#e3f0e8;border-radius:12px}.result-tile strong{font-size:23px;display:block;color:#24656b;margin-top:2px;font-variant-numeric:tabular-nums}.result-tile span{font-size:12px;color:#647f77}.result-copy{font-size:15px;line-height:1.6;color:#56716c}.flash{position:absolute;inset:0;background:#ea493999;opacity:0;transition:opacity .3s;pointer-events:none}.flash.on{opacity:.65;transition:none}.drift-hint{position:absolute;right:28px;bottom:25px;background:#fff5dfd9;border-radius:12px;padding:9px 14px;font-size:12px;color:#385f5f;pointer-events:none;display:none}
 #no3d{display:none;position:absolute;inset:0;background:#e1eee7;padding:30px;align-items:center;justify-content:center;text-align:center;z-index:30}
 @media(max-width:730px){#topbar{inset:12px 14px auto}.brand{font-size:16px}.brand small{font-size:9px}.logo-plate{width:33px;height:23px}.icon-btn{width:39px;height:39px;border-radius:11px}#hud{inset:63px 12px auto;gap:6px;align-items:stretch}.hud-box{padding:9px;min-width:68px;border-radius:12px}.hud-label{font-size:9px;letter-spacing:0}.health{width:17px;height:13px;border-width:2px}.hearts{gap:3px;margin-top:8px}.time{font-size:16px}.timer-sub{font-size:8px}.center-hud{flex:1;min-width:0;width:auto;padding:8px 10px;border-radius:12px}.stage-row{font-size:11px;margin-bottom:5px}.stage-num{font-size:9px}.markers{margin-top:5px}#banner{top:135px;font-size:12px;white-space:normal;padding:9px 13px}#overlay{align-items:end;padding:16px;background:linear-gradient(0deg,#17474b9b,transparent 92%)}#panel{max-width:460px;margin:0 auto;max-height:calc(100dvh - 80px);padding:23px;border-radius:23px}h1{font-size:46px;margin-top:12px}.en-title{font-size:27px}.intro{margin:13px 0;font-size:13px}.control-list{font-size:12px}.control-list b{font-size:11px}.primary{margin-top:16px;padding:12px}.menu-foot{display:none}#tutorial{display:none!important}.controls.play{display:flex}.drift-hint{display:none!important}.sign{font-size:10px;padding:5px 10px}.sign b{font-size:17px}}
@@ -33,7 +33,10 @@
 <div id="hud"><div class="hud-box"><div class="hud-label" id="healthLabel">盤子耐久</div><div class="hearts" id="hearts"><i class="health"></i><i class="health"></i><i class="health"></i></div></div><div class="center-hud"><div class="stage-row"><div><span class="stage-num" id="stageNum">01 / 06</span>　<span id="stageTitle">回收入口</span></div><b id="percent">0%</b></div><div class="progress"><div id="bar"></div></div><div class="markers" id="markers"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="hud-box"><div class="hud-label">漂流時間</div><div class="time" id="timer">00:00</div><div class="timer-sub" id="speed">水流 9 m/s</div></div></div>
 <div id="banner" role="status"></div><div id="routeSigns"><div class="sign correct" id="leftSign"><b>←</b>洗碗槽</div><div class="sign wrong" id="rightSign"><b>→</b>廚餘槽</div></div>
 <div id="tutorial"><span><kbd class="key">A</kbd> <kbd class="key">D</kbd> 轉向</span><span><kbd class="key">W</kbd> 加速　<kbd class="key">S</kbd> 減速</span><span><kbd class="key">SPACE</kbd> 抬起盤緣</span><span><kbd class="key">P</kbd> 暫停</span></div>
-<div class="controls" id="touchControls"><div class="control-group"><button class="touch" data-key="a" aria-label="左移">◀</button><button class="touch" data-key="d" aria-label="右移">▶</button></div><div class="control-group"><button class="touch wide" data-key="s">減速</button><button class="touch wide" data-key="w">加速</button><button class="touch wide" data-key=" ">抬盤</button></div></div>
+<div class="controls" id="touchControls" role="group" aria-label="手機遊戲控制">
+<canvas id="directionPad" class="direction-pad" width="384" height="384" role="img" aria-label="圓形方向控制盤：上方加速、下方減速、左方左移、右方右移，可斜向滑動"></canvas>
+<button id="liftControl" class="lift-control" type="button" aria-label="抬起盤緣"><canvas id="liftArt" width="320" height="320" aria-hidden="true"></canvas></button>
+</div>
 <div class="drift-hint" id="driftHint">水流會自動推動盤子</div>
 <div id="overlay"><section id="panel"></section></div>
 <div id="cinema" class="intro-cinema"><div class="cinema-top"></div><div class="cinema-bottom"><div id="cinemaCaption" class="cinema-caption">收盤時間到了</div><button id="skipIntro" class="skip">跳過開場 <small>Space</small></button></div></div>
@@ -300,41 +303,137 @@ function fallHeight(o,s){return Math.max(0,(o.s-s-10)*.28)}
 function hit(o){if(game.inv>0)return;o.used=true;game.hp--;game.inv=difficulty().inv;game.shake=.36;game.speed*=.54;game.vx=(game.x>obstacleX(o,game.t)?1:-1)*2.4;game.spin+=.65;spawnSplash(path(game.s,game.x,.3,game.branch),16);fx("hit");$("flash").classList.add("on");setTimeout(()=>$("flash").classList.remove("on"),80);if(game.hp<=0){finish(false,"盤子撞裂了！試著減速，提前轉向避開障礙。")}else banner(o.type==="incoming"?"被其他客人的盤子撞到！耐久 -1":"碰撞！盤子耐久 -1","warn",1.6)}
 function keyDown(k){if(game.mode==="intro"){if(k===" "||k==="enter"||k==="escape")beginPlay(true);return}if(k==="p"||k==="escape"){pause();return}keys.add(k);if(k===" "&&game.mode==="play"&&game.hopCooldown<=0&&game.hop<=.05){game.hopV=4.5;game.hopCooldown=1.3;fx("hop")}if(k==="enter"){if(game.mode==="menu"||game.mode==="lose"||game.mode==="win")start();else if(game.mode==="paused")resume()}}
 const keyMap={"ArrowLeft":"a","ArrowRight":"d","ArrowUp":"w","ArrowDown":"s","Spacebar":" "};
-window.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&e.target&&e.target.tagName==="BUTTON"&&game.mode!=="play")return;let k=keyMap[e.key]||e.key.toLowerCase();if(["a","d","w","s"," ","p","escape","enter"].includes(k)){e.preventDefault();if(!e.repeat)keyDown(k)}});
-window.addEventListener("keyup",e=>keys.delete(keyMap[e.key]||e.key.toLowerCase()));
-// Track each finger separately, including simultaneous steering and speed controls.
-const touchPointers=new Map();
-function clearInput(){
- keys.clear();
- const active=[...touchPointers.entries()];touchPointers.clear();
- for(const [id,b] of active){b.classList.remove("held");try{if(b.hasPointerCapture(id))b.releasePointerCapture(id)}catch{}}
+const keyboardHeld=new Set(), touchInputs=new Map();
+const directionPad=$("directionPad"), liftControl=$("liftControl"), liftArt=$("liftArt");
+const directionCtx=directionPad.getContext("2d"), liftCtx=liftArt.getContext("2d");
+function heldByTouch(k){return [...touchInputs.values()].some(input=>input.keys.has(k))}
+window.addEventListener("keydown",e=>{
+ if((e.key===" "||e.key==="Enter")&&e.target&&e.target.tagName==="BUTTON"&&game.mode!=="play")return;
+ const k=keyMap[e.key]||e.key.toLowerCase();
+ if(["a","d","w","s"," ","p","escape","enter"].includes(k)){
+  e.preventDefault();if(!e.repeat){keyboardHeld.add(k);keyDown(k)}
+ }
+});
+window.addEventListener("keyup",e=>{
+ const k=keyMap[e.key]||e.key.toLowerCase();keyboardHeld.delete(k);if(!heldByTouch(k))keys.delete(k);
+});
+// Canvas-only artwork avoids selectable DOM text and iOS text-selection handles.
+function circle2d(ctx,x,y,r,fill,stroke,line=1){
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke()}
 }
-function stopTouch(e){
- const b=touchPointers.get(e.pointerId);if(!b)return;
- touchPointers.delete(e.pointerId);
- if(![...touchPointers.values()].includes(b)){b.classList.remove("held");keys.delete(b.dataset.key)}
+function rounded2d(ctx,x,y,w,h,r,fill,stroke){
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+ ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.4;ctx.stroke()}
+}
+function arrow2d(ctx,x,y,angle,size,fill){
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.beginPath();ctx.moveTo(0,-size);ctx.lineTo(size*.86,size*.55);ctx.quadraticCurveTo(0,size*.65,-size*.86,size*.55);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.restore();
+}
+function label2d(ctx,text,x,y,size=14,color="#fff9e7"){
+ ctx.font="800 "+size+"px \"PingFang TC\",\"Noto Sans TC\",\"Microsoft JhengHei\",system-ui,sans-serif";
+ ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,x,y);
+}
+function drawControls(){
+ if(directionCtx){
+  const c=directionCtx;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,192,192);
+  circle2d(c,96,99,91,"#122f3aa0");circle2d(c,96,95,90,"#173e46e8","#8ae0d7",3);
+  circle2d(c,96,95,70,null,"#ffffff17",1.2);circle2d(c,96,95,58,"#102e38b0",null);
+  label2d(c,"加速",96,23,14);label2d(c,"減速",96,168,14);
+  const arms=[
+   {k:"w",x:81,y:39,w:30,h:45,angle:0,cx:96,cy:61},
+   {k:"s",x:81,y:109,w:30,h:45,angle:Math.PI,cx:96,cy:132},
+   {k:"a",x:39,y:81,w:45,h:30,angle:-Math.PI/2,cx:61,cy:96},
+   {k:"d",x:109,y:81,w:45,h:30,angle:Math.PI/2,cx:132,cy:96}
+  ];
+  for(const a of arms){
+   const on=heldByTouch(a.k);
+   rounded2d(c,a.x,a.y+3,a.w,a.h,9,"#0e303a",null);
+   rounded2d(c,a.x,a.y,a.w,a.h,9,on?"#f36c51":"#388e96",on?"#ffe4b7":"#72b8b7");
+   arrow2d(c,a.cx,a.cy,a.angle,9,"#fff8e6");
+  }
+  circle2d(c,96,96,13,"#224e59","#8adbd277",1.6);
+  circle2d(c,96,96,4,"#75c4be",null);
+ }
+ if(liftCtx){
+  const c=liftCtx,on=heldByTouch(" ");c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,160,160);
+  circle2d(c,80,85,72,"#14343fbb");circle2d(c,80,79,72,on?"#d75f48f5":"#173e46ef",on?"#fff0c1":"#8ae0d7",3);
+  c.save();c.translate(80,65);c.rotate(-.15);
+  c.beginPath();c.ellipse(0,5,34,15,0,0,Math.PI*2);c.fillStyle="#922f2b";c.fill();
+  c.beginPath();c.ellipse(0,0,34,15,0,0,Math.PI*2);c.fillStyle="#f47861";c.fill();
+  c.beginPath();c.ellipse(0,0,27,10,0,0,Math.PI*2);c.fillStyle="#fff0ce";c.fill();
+  c.beginPath();c.ellipse(0,0,20,7,0,0,Math.PI*2);c.strokeStyle="#c95544";c.lineWidth=1.8;c.stroke();c.restore();
+  arrow2d(c,80,33,0,9,"#fff3d8");label2d(c,"抬起盤緣",80,115,20);
+ }
+}
+// An up/down and a left/right key can be active together when dragged diagonally.
+function directionAt(clientX,clientY){
+ const r=directionPad.getBoundingClientRect();
+ if(!r.width||!r.height)return new Set();
+ const x=(clientX-(r.left+r.width/2))/(r.width/2),y=(clientY-(r.top+r.height/2))/(r.height/2);
+ const absX=Math.abs(x),absY=Math.abs(y),result=new Set();
+ const dominant=Math.max(absX,absY);if(dominant<.20)return result;
+ const threshold=Math.max(.17,dominant*.50);
+ if(absX>=threshold)result.add(x<0?"a":"d");
+ if(absY>=threshold)result.add(y<0?"w":"s");
+ return result;
+}
+function setInput(id,next){
+ const input=touchInputs.get(id);if(!input)return;
+ const old=input.keys;input.keys=next;
+ for(const k of old)if(!next.has(k)&&!heldByTouch(k)&&!keyboardHeld.has(k))keys.delete(k);
+ for(const k of next)if(!old.has(k)&&!(k===" "&&[...touchInputs.entries()].some(([other,v])=>other!==id&&v.keys.has(k))))keyDown(k);
+ drawControls();
+}
+function startInput(id,control,x,y){
+ if(game.mode!=="play"||touchInputs.has(id)||[...touchInputs.values()].some(i=>i.control===control))return false;
+ touchInputs.set(id,{control,keys:new Set()});
+ setInput(id,control===directionPad?directionAt(x,y):new Set([" "]));
+ return true;
+}
+function moveInput(id,x,y){
+ const input=touchInputs.get(id);if(!input)return false;
+ if(input.control===directionPad)setInput(id,directionAt(x,y));
+ return true;
+}
+function endInput(id){
+ if(!touchInputs.has(id))return false;
+ setInput(id,new Set());touchInputs.delete(id);return true;
+}
+function clearInput(){
+ keys.clear();keyboardHeld.clear();
+ const active=[...touchInputs.entries()];touchInputs.clear();
+ for(const [id,input] of active)if(id.startsWith("p:")){try{const n=Number(id.slice(2));if(input.control.hasPointerCapture(n))input.control.releasePointerCapture(n)}catch{}}
+ drawControls();
 }
 const cancelNative=e=>{if(e.cancelable)e.preventDefault()};
-for(const name of ["contextmenu","selectstart","dragstart"])$("game").addEventListener(name,cancelNative);
+for(const name of ["contextmenu","selectstart","dragstart"])$("game").addEventListener(name,cancelNative,true);
 window.addEventListener("blur",()=>{clearInput();if(game.mode==="play")pause()});
+window.addEventListener("pagehide",clearInput);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){clearInput();if(game.mode==="play")pause()}});
-window.addEventListener("pointerup",stopTouch);
-window.addEventListener("pointercancel",stopTouch);
-document.querySelectorAll(".touch").forEach(b=>{
- b.addEventListener("pointerdown",e=>{
+for(const control of [directionPad,liftControl]){
+ // Use native touch events on phones (including iOS Safari). Cancel them before
+ // the browser synthesizes a click, tap highlight, selection or long-press callout.
+ control.addEventListener("touchstart",e=>{
   cancelNative(e);
-  if(game.mode!=="play"||e.button!==0||touchPointers.has(e.pointerId))return;
-  const alreadyHeld=[...touchPointers.values()].includes(b);
-  touchPointers.set(e.pointerId,b);
-  try{b.setPointerCapture(e.pointerId)}catch{}
-  b.classList.add("held");
-  if(!alreadyHeld)keyDown(b.dataset.key);
+  for(const t of e.changedTouches)startInput("t:"+t.identifier,control,t.clientX,t.clientY);
+ },{passive:false});
+ control.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="touch"||e.button!==0)return;
+  cancelNative(e);
+  if(startInput("p:"+e.pointerId,control,e.clientX,e.clientY))try{control.setPointerCapture(e.pointerId)}catch{}
  });
- b.addEventListener("lostpointercapture",stopTouch);
- // Older WebKit may still produce a native long-press gesture despite pointerdown cancellation.
- b.addEventListener("touchstart",cancelNative,{passive:false});
- b.addEventListener("touchmove",cancelNative,{passive:false});
-});
+ control.addEventListener("lostpointercapture",e=>endInput("p:"+e.pointerId));
+}
+window.addEventListener("touchmove",e=>{
+ let handled=false;for(const t of e.changedTouches)if(moveInput("t:"+t.identifier,t.clientX,t.clientY))handled=true;
+ if(handled)cancelNative(e);
+},{passive:false});
+for(const name of ["touchend","touchcancel"])window.addEventListener(name,e=>{
+ let handled=false;for(const t of e.changedTouches)if(endInput("t:"+t.identifier))handled=true;
+ if(handled)cancelNative(e);
+},{passive:false});
+window.addEventListener("pointermove",e=>{if(e.pointerType!=="touch"&&moveInput("p:"+e.pointerId,e.clientX,e.clientY))cancelNative(e)});
+for(const name of ["pointerup","pointercancel"])window.addEventListener(name,e=>endInput("p:"+e.pointerId));
+liftControl.addEventListener("click",e=>{if(e.detail===0&&game.mode==="play"&&!heldByTouch(" ")){keyDown(" ");if(!keyboardHeld.has(" "))keys.delete(" ")}});
 $("pause").onclick=pause;$("sound").onclick=()=>{muted=!muted;$("soundwave").setAttribute("d",muted?"M16 9l5 6m0-6l-5 6":"M16 8q5 4 0 8M19 5q8 7 0 14");$("sound").setAttribute("aria-label",muted?"開啟音效":"關閉音效");if(!muted)fx("splash")};
 const INTRO_DURATION=4.35;
 function introPose(t){
