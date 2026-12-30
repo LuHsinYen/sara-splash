@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>藏壽的浮力盤 · SARA SPLASH</title>
+<style>
+:root{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#24444b;background:#c8e6df;font-weight:600;--navy:#173e46;--cream:#fff6df;--red:#f26951;--teal:#078f99}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}button:focus-visible{outline:3px solid #f0b84a;outline-offset:4px}button:hover{filter:brightness(1.04)}button:active{transform:translateY(2px)}#game{position:absolute;inset:0;overflow:hidden;background:#c7e4db}canvas{display:block;width:100%;height:100%;touch-action:none}
+#vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 100px #1b4c4930;background:linear-gradient(180deg,#123b3a26 0%,transparent 18%,transparent 82%,#243f4130 100%)}
+#topbar{position:absolute;inset:24px 28px auto 28px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}.brand{display:flex;gap:10px;align-items:center;color:white;text-shadow:0 2px 8px #123b4680;letter-spacing:.03em;font-weight:900;font-size:19px}.brand small{font-size:10px;display:block;letter-spacing:.17em;font-weight:900}.logo-plate{width:42px;height:30px;border:4px solid #f36b54;background:#fff3d3;border-radius:50%;box-shadow:0 4px 0 #b64137, inset 0 0 0 3px #ffb09b;transform:rotate(-13deg)}.top-actions{display:flex;gap:9px;pointer-events:auto}.icon-btn{border:1px solid #ffffff8a;border-bottom:3px solid #ffffff57;width:46px;height:46px;border-radius:14px;background:#163b46ba;color:#fff;display:grid;place-items:center;backdrop-filter:blur(10px);font-size:21px}.icon-btn:disabled{opacity:.4;cursor:default}.icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:absolute;inset:81px 28px auto;display:none;align-items:center;justify-content:space-between;gap:15px;pointer-events:none}.hud-box{background:#fff7e8ed;border:1px solid #fff8dd;border-bottom:4px solid #d5cbb2;border-radius:17px;padding:12px 15px;box-shadow:0 5px 18px #0c4d4c20;min-width:122px}.hud-label{font-size:11px;letter-spacing:.12em;color:#56757a;font-weight:900}.hearts{display:flex;gap:5px;margin-top:3px}.health{width:24px;height:19px;border-radius:50%;border:3px solid #f06850;background:#fff4dc;box-shadow:0 2px 0 #ad483c,inset 0 0 0 2px #ffb7a6;transform:rotate(-9deg)}.health.off{border-color:#adb9b5;background:#d0d9d3;box-shadow:0 2px 0 #9faeaa,inset 0 0 0 2px #c2cdc8}.center-hud{width:min(43vw,470px);background:#173e46d9;color:white;border:1px solid #f8fff349;border-radius:18px;padding:10px 16px;backdrop-filter:blur(8px);box-shadow:0 4px 18px #092c3338}.stage-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:15px}.stage-num{font-size:11px;letter-spacing:.12em;color:#89e0d6}.progress{height:8px;border-radius:8px;background:#ffffff36;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#6ad2c8,#f9d26c);border-radius:8px;width:0%;transition:width .1s}.markers{display:flex;justify-content:space-between;gap:5px;margin-top:8px}.markers i{background:#ffffff3a;width:100%;height:4px;border-radius:4px}.markers i.active{background:#ffe19b}.markers i.done{background:#79e4ce}.time{font-size:21px;color:#22424a;font-weight:900;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}.timer-sub{font-size:10px;color:#6d8585;margin-top:2px}
+#banner{position:absolute;top:180px;left:50%;transform:translate(-50%,-10px);opacity:0;transition:.25s ease;pointer-events:none;text-align:center;max-width:90vw;background:#fff6e1ed;color:#22444c;padding:11px 22px;border-radius:50px;box-shadow:0 4px 0 #9dafa2,0 5px 22px #254c4833;font-size:15px;font-weight:900;white-space:nowrap}#banner.visible{opacity:1;transform:translate(-50%,0)}#banner.warn{background:#ffe1ac;color:#934021}#banner.good{background:#d6fff5;color:#146e6b}
+#routeSigns{position:absolute;inset:0;pointer-events:none}.sign{display:none;position:absolute;transform:translate(-50%,-100%);border:3px solid white;color:white;border-radius:10px;padding:8px 15px;box-shadow:0 4px 0 #2449479a,0 6px 12px #153c3c40;text-align:center;white-space:nowrap;font-weight:900;font-size:13px}.sign b{display:block;font-size:24px;line-height:1}.sign.correct{background:#2d9d8c}.sign.wrong{background:#e56e4f}
+#tutorial{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:none;align-items:center;justify-content:center;gap:14px;color:#fff;font-size:13px;text-shadow:0 2px 8px #21464a;background:#173e46b8;border:1px solid #ffffff48;padding:10px 17px;border-radius:15px;backdrop-filter:blur(8px);white-space:nowrap}.key{display:inline-flex;min-width:25px;height:25px;align-items:center;justify-content:center;border-radius:6px;padding:0 6px;color:#1c454d;background:#fff8e9;border-bottom:3px solid #b2c4c3;box-shadow:0 2px 4px #15393932;font-size:12px;font-weight:900}.controls{display:none;position:absolute;inset:auto 16px 18px;justify-content:space-between;pointer-events:none}.control-group{display:flex;align-items:end;gap:9px;pointer-events:auto}.touch{width:58px;height:58px;border-radius:20px;background:#173e46bd;border:2px solid #fff9;border-bottom:5px solid #173e46;color:#fff;font-size:24px;font-weight:900;touch-action:none;user-select:none}.touch.wide{width:67px;font-size:13px}.touch.held{background:#ec745b;transform:translateY(3px)}
+#overlay{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(20px,5vw,84px);pointer-events:none;background:linear-gradient(90deg,#15474792 0%,#15474746 43%,transparent 72%)}#overlay.hidden{display:none}#panel{position:relative;pointer-events:auto;width:min(440px,100%);max-height:calc(100dvh - 96px);overflow:auto;background:#fff8e9;border:2px solid #fffdf7;border-radius:29px;box-shadow:0 9px 0 #b7c2af,0 24px 60px #143f3e68;padding:clamp(23px,3.5vw,38px);color:#21484e}.menu-tag{display:inline-flex;align-items:center;gap:7px;background:#d3f0e8;color:#287b75;padding:7px 10px;border-radius:30px;font-size:12px;letter-spacing:.09em;font-weight:900}.menu-tag .dot{width:8px;height:8px;background:#2da18e;border-radius:50%}h1{font-size:clamp(44px,5.5vw,74px);line-height:1.02;letter-spacing:-.07em;margin:20px 0 3px;font-weight:1000;color:#196d76;text-shadow:2px 3px 0 #bbe4d9}.en-title{font-size:clamp(24px,3.2vw,40px);line-height:1;letter-spacing:.025em;font-weight:1000;color:#f06a50;text-shadow:1px 2px 0 #f6c5a8}.intro{font-size:15px;line-height:1.7;margin:19px 0 20px;color:#4f6b69;font-weight:650}.control-list{border-top:1px dashed #c5cabe;border-bottom:1px dashed #c5cabe;padding:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:11px 8px;font-size:13px;color:#405b5d}.control-list span{display:flex;align-items:center;gap:4px}.control-list b{font-size:12px;font-weight:750}.primary{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;background:#f36c51;color:#fff;border:0;border-bottom:5px solid #bc4636;border-radius:14px;padding:15px 18px;margin-top:22px;font-size:19px;font-weight:900;box-shadow:0 5px 10px #e676452b}.secondary{background:#d8eee8;color:#275d60;border:0;border-bottom:3px solid #b4d3cb;border-radius:12px;padding:12px 15px;margin-top:10px;width:100%;font-size:15px;font-weight:900}.best{font-size:12px;text-align:center;color:#77918b;margin-top:12px}.menu-foot{font-size:11px;color:#77928b;margin-top:13px;text-align:center}.result-icon{font-size:41px;line-height:1}.result-title{font-size:41px;letter-spacing:-.045em;font-weight:1000;margin:13px 0 5px;color:#216e72}.results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.result-tile{padding:14px 12px;background:#e3f0e8;border-radius:12px}.result-tile strong{font-size:23px;display:block;color:#24656b;margin-top:2px;font-variant-numeric:tabular-nums}.result-tile span{font-size:12px;color:#647f77}.result-copy{font-size:15px;line-height:1.6;color:#56716c}.flash{position:absolute;inset:0;background:#ea493999;opacity:0;transition:opacity .3s;pointer-events:none}.flash.on{opacity:.65;transition:none}.drift-hint{position:absolute;right:28px;bottom:25px;background:#fff5dfd9;border-radius:12px;padding:9px 14px;font-size:12px;color:#385f5f;pointer-events:none;display:none}
+#no3d{display:none;position:absolute;inset:0;background:#e1eee7;padding:30px;align-items:center;justify-content:center;text-align:center;z-index:30}
+@media(max-width:730px){#topbar{inset:12px 14px auto}.brand{font-size:16px}.brand small{font-size:9px}.logo-plate{width:33px;height:23px}.icon-btn{width:39px;height:39px;border-radius:11px}#hud{inset:63px 12px auto;gap:6px;align-items:stretch}.hud-box{padding:9px;min-width:68px;border-radius:12px}.hud-label{font-size:9px;letter-spacing:0}.health{width:17px;height:13px;border-width:2px}.hearts{gap:3px;margin-top:8px}.time{font-size:16px}.timer-sub{font-size:8px}.center-hud{flex:1;min-width:0;width:auto;padding:8px 10px;border-radius:12px}.stage-row{font-size:11px;margin-bottom:5px}.stage-num{font-size:9px}.markers{margin-top:5px}#banner{top:135px;font-size:12px;white-space:normal;padding:9px 13px}#overlay{align-items:end;padding:16px;background:linear-gradient(0deg,#17474b9b,transparent 92%)}#panel{max-width:460px;margin:0 auto;max-height:calc(100dvh - 80px);padding:23px;border-radius:23px}h1{font-size:46px;margin-top:12px}.en-title{font-size:27px}.intro{margin:13px 0;font-size:13px}.control-list{font-size:12px}.control-list b{font-size:11px}.primary{margin-top:16px;padding:12px}.menu-foot{display:none}#tutorial{display:none!important}.controls.play{display:flex}.drift-hint{display:none!important}.sign{font-size:10px;padding:5px 10px}.sign b{font-size:17px}}
+@media(pointer:coarse){#tutorial{display:none!important}.controls.play{display:flex}}
+@media(max-height:530px) and (min-width:731px){#panel{padding:20px;width:380px;max-height:calc(100dvh - 30px)}#overlay{padding:15px 26px}h1{font-size:45px;margin-top:10px}.en-title{font-size:25px}.intro{margin:10px 0}.primary{margin-top:12px;padding:10px}.menu-foot{display:none}}
+.difficulty{margin:15px 0 13px}.difficulty>label{display:block;font-weight:900;font-size:13px;color:#56757a;margin-bottom:7px;letter-spacing:.05em}.difficulty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.difficulty-btn{position:relative;display:block;padding:10px 4px 9px;border:2px solid #d5ded0;border-bottom:4px solid #c5d2c8;border-radius:12px;background:#f0f1e2;text-align:center;font-size:15px;font-weight:900;white-space:nowrap}.difficulty-btn small{display:block;font-size:10px;line-height:1.2;letter-spacing:0;font-weight:750;color:#698380;margin-top:4px}.difficulty-btn[aria-pressed="true"]{border-color:#238c84;border-bottom-color:#17665f;background:#d2f0e5;color:#176c66;box-shadow:0 1px 5px #226c6225}.difficulty-btn[aria-pressed="true"] small{color:#287b75}.difficulty-btn[data-diff="hard"][aria-pressed="true"]{color:#ae432e;border-color:#f0795a;border-bottom-color:#c75138;background:#ffdfc8}.difficulty-btn[data-diff="hard"][aria-pressed="true"] small{color:#aa5b45}.difficulty-desc{font-size:12px;line-height:1.45;color:#56736e;min-height:18px;margin-top:7px}.intro-cinema{position:absolute;inset:0;pointer-events:none;display:none}.intro-cinema.active{display:block}.cinema-top{position:absolute;top:0;left:0;right:0;height:clamp(12px,5vh,54px);background:#152d32e8}.cinema-bottom{position:absolute;bottom:0;left:0;right:0;height:clamp(62px,12vh,114px);background:linear-gradient(0deg,#162d33f5,#162d33c0 70%,#162d3300);display:flex;align-items:end;justify-content:space-between;gap:15px;padding:16px 24px;color:#fff}.cinema-caption{display:flex;gap:9px;align-items:center;font-size:15px;font-weight:850;text-shadow:0 2px 8px #123c40}.cinema-caption:before{content:"";width:8px;height:8px;border-radius:50%;background:#83d6c8;box-shadow:0 0 0 4px #83d6c84d}.skip{pointer-events:auto;color:#fff;background:#ffffff20;border:1px solid #ffffff7d;border-bottom:3px solid #ffffff48;border-radius:11px;padding:10px 15px;font-size:13px;font-weight:850}.skip:hover{background:#ffffff40}.skip small{font-size:10px;opacity:.65;margin-left:6px}.health{flex-shrink:0}#healthLabel{white-space:nowrap}.difficulty-brief{color:#287c74;font-weight:850}.intro{margin-bottom:12px}.control-list{padding:10px 0;gap:8px 7px}.menu-foot{margin-top:8px}#panel:has(.difficulty){padding-top:clamp(23px,3vw,32px);padding-bottom:clamp(20px,3vw,31px)}#panel:has(.difficulty) h1{margin-top:14px}.best{min-height:16px}#panel:has(.difficulty) .primary{margin-top:14px}
+@media(max-width:730px){.difficulty{margin:10px 0}.difficulty-btn{font-size:13px;padding:8px 2px 7px}.difficulty-btn small{font-size:9px}.difficulty-desc{font-size:11px}.cinema-bottom{padding:14px 15px}.cinema-caption{font-size:13px}.skip{padding:9px 10px}.skip small{display:none}#panel:has(.difficulty) h1{font-size:41px;margin-top:10px}#panel:has(.difficulty){padding:19px}.intro{margin:10px 0}.control-list{padding:8px 0}.health{width:14px;height:11px}.hearts{gap:2px}}
+@media(max-height:690px) and (min-width:731px){#panel:has(.difficulty){padding:21px 27px}#panel:has(.difficulty) h1{font-size:49px;margin-top:11px}.en-title{font-size:28px}#panel:has(.difficulty) .intro{margin:10px 0}.difficulty{margin:8px 0}.difficulty-btn{padding:7px 4px 6px}.menu-foot{display:none}}
+#panel:has(.difficulty) h1.game-name{font-size:clamp(35px,4.4vw,54px);letter-spacing:-.07em;line-height:1.14;margin-bottom:5px} @media(max-width:730px){#panel:has(.difficulty) h1.game-name{font-size:clamp(30px,8.4vw,45px)}} @media(max-height:690px) and (min-width:731px){#panel:has(.difficulty) h1.game-name{font-size:44px}}
+</style>
+</head>
+<body>
+<main id="game" aria-label="藏壽的浮力盤 3D 遊戲">
+<canvas id="world"></canvas><div id="vignette"></div><div class="flash" id="flash"></div>
+<div id="topbar"><div class="brand"><div class="logo-plate"></div><div>藏壽的浮力盤<small>SARA SPLASH</small></div></div><div class="top-actions"><button class="icon-btn" id="sound" aria-label="音效開關" title="音效開關"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path id="soundwave" d="M16 8q5 4 0 8M19 5q8 7 0 14"/></svg></button><button class="icon-btn" id="pause" aria-label="暫停" title="暫停 (P)" disabled><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></div></div>
+<div id="hud"><div class="hud-box"><div class="hud-label" id="healthLabel">盤子耐久</div><div class="hearts" id="hearts"><i class="health"></i><i class="health"></i><i class="health"></i></div></div><div class="center-hud"><div class="stage-row"><div><span class="stage-num" id="stageNum">01 / 06</span>　<span id="stageTitle">回收入口</span></div><b id="percent">0%</b></div><div class="progress"><div id="bar"></div></div><div class="markers" id="markers"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="hud-box"><div class="hud-label">漂流時間</div><div class="time" id="timer">00:00</div><div class="timer-sub" id="speed">水流 9 m/s</div></div></div>
+<div id="banner" role="status"></div><div id="routeSigns"><div class="sign correct" id="leftSign"><b>←</b>洗碗槽</div><div class="sign wrong" id="rightSign"><b>→</b>廚餘槽</div></div>
+<div id="tutorial"><span><kbd class="key">A</kbd> <kbd class="key">D</kbd> 轉向</span><span><kbd class="key">W</kbd> 加速　<kbd class="key">S</kbd> 減速</span><span><kbd class="key">SPACE</kbd> 抬起盤緣</span><span><kbd class="key">P</kbd> 暫停</span></div>
+<div class="controls" id="touchControls"><div class="control-group"><button class="touch" data-key="a" aria-label="左移">◀</button><button class="touch" data-key="d" aria-label="右移">▶</button></div><div class="control-group"><button class="touch wide" data-key="s">減速</button><button class="touch wide" data-key="w">加速</button><button class="touch wide" data-key=" ">抬盤</button></div></div>
+<div class="drift-hint" id="driftHint">水流會自動推動盤子</div>
+<div id="overlay"><section id="panel"></section></div>
+<div id="cinema" class="intro-cinema"><div class="cinema-top"></div><div class="cinema-bottom"><div id="cinemaCaption" class="cinema-caption">收盤時間到了</div><button id="skipIntro" class="skip">跳過開場 <small>Space</small></button></div></div>
+<div id="no3d"><div><h2>需要支援 WebGL 的瀏覽器</h2><p>請開啟瀏覽器的硬體加速，或使用較新的 Chrome、Edge、Safari 瀏覽器。</p></div></div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), canvas=$("world"), gl=canvas.getContext("webgl",{antialias:true,alpha:false,powerPreference:"high-performance"});
+if(!gl){$("no3d").style.display="flex";throw Error("WebGL is unavailable");}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t, smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)}, TAU=Math.PI*2;
+const add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]), mul=(a,s)=>a.map(x=>x*s), dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>mul(a,1/(Math.hypot(...a)||1));
+const C={water:[.28,.73,.80],foam:[.86,.98,.96],rim:[.77,.84,.81],inner:[.64,.78,.77],steel:[.42,.58,.59],steelDark:[.32,.46,.48],white:[.97,.92,.79],red:[.91,.28,.20],redDark:[.61,.16,.12],pink:[.99,.60,.49],teal:[.13,.52,.52],yellow:[.97,.68,.25],wood:[.67,.43,.24],woodLight:[.90,.70,.45],floor:[.78,.85,.80],floorLine:[.66,.75,.71],black:[.11,.22,.22],rice:[.98,.93,.80],salmon:[.99,.40,.26],shrimp:[.97,.54,.41],egg:[.99,.76,.22],nori:[.13,.27,.22],shadow:[.19,.42,.42]};
+function color(c,k=1){return c.map(v=>clamp(v*k,0,1))}
+const vsrc=`attribute vec3 aPos;attribute vec3 aNorm;attribute vec3 aCol;attribute float aMat;uniform mat4 uVP;varying vec3 vPos;varying vec3 vNorm;varying vec3 vCol;varying float vMat;void main(){vPos=aPos;vNorm=aNorm;vCol=aCol;vMat=aMat;gl_Position=uVP*vec4(aPos,1.0);}`;
+const fsrc=`precision mediump float;uniform float uTime;uniform vec3 uEye;varying vec3 vPos;varying vec3 vNorm;varying vec3 vCol;varying float vMat;void main(){vec3 n=normalize(vNorm);vec3 l=normalize(vec3(-0.55,0.92,0.4));float diff=max(dot(n,l),0.0);float sky=0.1+0.13*max(n.y,0.0);vec3 c=vCol*(0.65+0.29*diff+sky);vec3 view=normalize(uEye-vPos);float spec=pow(max(dot(n,normalize(l+view)),0.0),25.0);c+=vec3(0.17)*spec;
+if(vMat>0.5&&vMat<1.5){float a=sin(vPos.z*3.6+uTime*5.8+sin(vPos.x*3.0)*1.6);float b=sin(vPos.z*1.6+uTime*3.9-vPos.x*4.1);float streak=smoothstep(.83,1.0,a)*smoothstep(.25,.9,b);float ripple=0.5+0.5*sin(vPos.x*1.8-vPos.z*.8+uTime*1.8);c=vCol*(0.83+.10*ripple)+vec3(.24,.29,.28)*streak+vec3(.05,.09,.1)*spec;}
+if(vMat>1.5&&vMat<2.5){c=vCol*(.75+diff*.25)+vec3(.15)*spec;}
+if(vMat>2.5){c=vCol;}
+float d=length(vPos-uEye);float fog=1.0-exp(-max(0.0,d-16.0)*0.013);c=mix(c,vec3(.73,.86,.82),clamp(fog,0.0,0.9));gl_FragColor=vec4(c,1.0);}`;
+function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+let prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vsrc));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fsrc));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+const loc={p:gl.getAttribLocation(prog,"aPos"),n:gl.getAttribLocation(prog,"aNorm"),c:gl.getAttribLocation(prog,"aCol"),m:gl.getAttribLocation(prog,"aMat"),vp:gl.getUniformLocation(prog,"uVP"),time:gl.getUniformLocation(prog,"uTime"),eye:gl.getUniformLocation(prog,"uEye")};
+gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(.73,.86,.82,1);
+function matMul(a,b){let r=new Float32Array(16);for(let c=0;c<4;c++)for(let row=0;row<4;row++)for(let k=0;k<4;k++)r[c*4+row]+=a[k*4+row]*b[c*4+k];return r}
+function perspective(fov,aspect,near,far){let f=1/Math.tan(fov/2);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0])}
+function viewMat(eye,target){let z=norm(sub(eye,target)),x=norm(cross([0,1,0],z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1])}
+function project(p,m){let a=m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],b=m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];return {x:(a/w*.5+.5)*innerWidth,y:(.5-b/w*.5)*innerHeight,w}}
+let data=[],staticData;
+function tri(a,b,c,col,mat=0,n){n=n||norm(cross(sub(b,a),sub(c,a)));for(let p of [a,b,c])data.push(...p,...n,...col,mat)}
+function quad(a,b,c,d,col,mat=0,n){tri(a,b,c,col,mat,n);tri(a,c,d,col,mat,n)}
+const rot=(p,rx=0,ry=0,rz=0)=>{let [x,y,z]=p;let A=Math.cos(rx),B=Math.sin(rx);[y,z]=[y*A-z*B,y*B+z*A];A=Math.cos(ry);B=Math.sin(ry);[x,z]=[x*A+z*B,-x*B+z*A];A=Math.cos(rz);B=Math.sin(rz);[x,y]=[x*A-y*B,x*B+y*A];return [x,y,z]};
+function box(pos,size,col,mat=0,rz=0,ry=0,rx=0){let [x,y,z]=size.map(x=>x/2),v=[[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]].map(p=>add(pos,rot(p,rx,ry,rz)));for(let f of [[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]])quad(...f.map(i=>v[i]),col,mat)}
+function cyl(pos,r,h,col,segments=18,rx=0,ry=0,rz=0,mat=0,rTop=r){let p=(rr,y,i)=>add(pos,rot([Math.cos(i*TAU/segments)*rr,y,Math.sin(i*TAU/segments)*rr],rx,ry,rz));for(let i=0;i<segments;i++){let a=p(r,-h/2,i),b=p(r,-h/2,i+1),c=p(rTop,h/2,i+1),d=p(rTop,h/2,i);quad(a,d,c,b,col,mat);tri(add(pos,rot([0,h/2,0],rx,ry,rz)),c,d,col,mat);tri(add(pos,rot([0,-h/2,0],rx,ry,rz)),a,b,color(col,.85),mat)}}
+function ball(pos,r,col,scale=[1,1,1],segs=10,rows=6,mat=0){const p=(i,j)=>{let a=i*TAU/segs,b=Math.PI*j/rows;return add(pos,[r*Math.sin(b)*Math.cos(a)*scale[0],r*Math.cos(b)*scale[1],r*Math.sin(b)*Math.sin(a)*scale[2]])};for(let i=0;i<segs;i++)for(let j=0;j<rows;j++)quad(p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1),col,mat)}
+function tube(a,b,r,col,seg=12,mat=0){let dir=norm(sub(b,a)),u=norm(cross(dir,Math.abs(dir[1])>.95?[1,0,0]:[0,1,0])),v=cross(dir,u);let p=(c,i)=>add(c,add(mul(u,r*Math.cos(i*TAU/seg)),mul(v,r*Math.sin(i*TAU/seg))));for(let i=0;i<seg;i++)quad(p(a,i),p(a,i+1),p(b,i+1),p(b,i),col,mat)}
+function ring(pos,profile,col,rx=0,rz=0,ry=0,segments=36){const p=(q,i)=>add(pos,rot([q[0]*Math.cos(i*TAU/segments),q[1],q[0]*Math.sin(i*TAU/segments)],rx,ry,rz));for(let j=0;j<profile.length-1;j++)for(let i=0;i<segments;i++){let a=p(profile[j],i),b=p(profile[j+1],i),c=p(profile[j+1],i+1),d=p(profile[j],i+1);quad(a,d,c,b,col,2)}}
+function plate(pos,r=1,col=C.red,rx=0,rz=0,ry=0,segments=32){let rr=arr=>arr.map(([x,y])=>[x*r,y*r]);ring(pos,rr([[.0,-.16],[.43,-.16],[.46,-.10],[.72,-.08],[.91,.01],[1,.10],[.98,.17],[.89,.19],[.76,.10],[.62,.035],[0,.035]]),col,rx,rz,ry,segments);ring(pos,rr([[0,.043],[.61,.043],[.74,.105],[.86,.17]]),C.white,rx,rz,ry,segments);ring(pos,rr([[.68,.08],[.70,.09],[.72,.092]]),color(col,.95),rx,rz,ry,segments);ring(pos,rr([[.87,.174],[.90,.185],[.94,.174]]),C.pink,rx,rz,ry,segments)}
+function sushi(pos,kind=0,sz=1,ry=0){let p=(x,y,z)=>add(pos,rot([x*sz,y*sz,z*sz],0,ry,0));if(kind===2){cyl(p(0,.34,0),.54*sz,.68*sz,C.nori,18,0,ry,0);cyl(p(0,.7,0),.49*sz,.075*sz,C.rice,18);ball(p(.02,.75,.04),.24*sz,C.salmon,[1,.4,1]);ball(p(-.24,.75,.13),.14*sz,C.teal,[1,.45,1]);return}ball(p(0,.25,0),.76*sz,C.rice,[1,.47,.68],14,7);let top=kind===1?C.egg:kind===3?C.shrimp:C.salmon;box(p(0,.54,0),[1.48*sz,.27*sz,.88*sz],top,0,0,ry);ball(p(0,.65,0),.72*sz,top,[1,.18,.59],12,6);if(kind===1){box(p(0,.52,0),[.25*sz,.36*sz,.96*sz],C.nori,0,0,ry)}else{for(let i=-1;i<=1;i++){let a=p(i*.43-.14,.70,-.36),b=p(i*.43+.15,.70,.36);tube(a,b,.031*sz,C.white,6)}if(kind===3)box(p(.88,.54,0),[.4*sz,.19*sz,.55*sz],C.red,0,.25,ry)}}
+let seed=16947;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+const FINISH=382, FLOOR=-3.5;
+const stages=[{s:0,name:"回收入口",tip:"水流會帶你前進，試試左右移動！"},{s:47,name:"壽司暴雨",tip:"留意水面的影子，壽司會從上方落下！"},{s:114,name:"分岔水道",tip:"看到綠色指示牌，記得靠左！"},{s:184,name:"急降螺旋",tip:"彎道水流較急，適時減速！"},{s:247,name:"機械分流區",tip:"避開擺動擋板、掌握空隙再通過！"},{s:314,name:"最後匯流",tip:"其他盤子也來了！順利進入洗碗槽！"}];
+function baseX(s){return 5*Math.sin(s*.040)+2*Math.sin(s*.093)+ (s>180&&s<248?4.5*Math.sin((s-180)/68*TAU)*Math.sin((s-180)/68*Math.PI):0)}
+function waterY(s){return 9.8-.009*s-1.8*smooth(10,28,s)-1.35*smooth(186,207,s)-1.15*smooth(224,241,s)-1.35*smooth(357,378,s)}
+function shift(s,branch=false){return branch?lerp(1.8,12.5,smooth(146,176,s)):-2.45*smooth(145,156,s)*(1-smooth(178,197,s))}
+function path(s,off=0,rise=0,branch=false){let f=x=>baseX(x)+shift(x,branch);let dx=(f(s+.02)-f(s-.02))/.04;let k=1/Math.hypot(1,dx);return [f(s)+off*k,waterY(s)+rise-(branch?1.9*smooth(158,178,s):0),-s+off*dx*k]}
+function width(s){return 2.65+1.45*smooth(133,144,s)*(1-smooth(145,155,s))+.45*smooth(320,337,s)}
+function angle(s){let a=path(s-1),b=path(s+1);return Math.atan2(-(b[0]-a[0]),2)}
+function channel(from,to,branch=false){for(let s=from;s<to;s+=1){let n=Math.min(to,s+1),w1=branch?2.0:width(s),w2=branch?2.0:width(n);const p=(s,o,h)=>path(s,o,h,branch);quad(p(s,-w1,0),p(s,w1,0),p(n,w2,0),p(n,-w2,0),C.water,1);quad(p(s,-w1,-.35),p(n,-w2,-.35),p(n,w2,-.35),p(s,w1,-.35),C.steel);for(let side of [-1,1]){
+// Open stainless-steel flume, tall rails, rolled upper rim and foam line.
+let a=side*w1,b=side*w2;quad(p(s,a,-.48),p(n,b,-.48),p(n,b,.49),p(s,a,.49),C.inner);quad(p(s,a+side*.22,-.53),p(s,a+side*.22,.49),p(n,b+side*.22,.49),p(n,b+side*.22,-.53),C.steel);quad(p(s,a,.49),p(n,b,.49),p(n,b+side*.34,.49),p(s,a+side*.34,.49),C.rim);quad(p(s,a-side*.055,.013),p(s,a-side*.15,.013),p(n,b-side*.15,.013),p(n,b-side*.055,.013),C.foam,1);
+if(s%5===0){let pp=p(s,a+side*.30,.28);box(pp,[.25,.25,.17],C.steelDark,0,0,angle(s));}
+}}
+}
+// branching channel: drain splits off, drops into a separate refuse basin.
+channel(-16,FINISH+1);channel(148,182,true);
+function columnAt(s){let p=path(s,0,-.62),h=p[1]-FLOOR;for(let o of [-1.85,1.85]){let v=path(s,o,-.62);box([v[0],FLOOR+h/2,v[2]],[.37,h,.38],C.steel);box([v[0],FLOOR+.12,v[2]],[1.05,.23,1.05],C.steelDark)}box(path(s,0,-.57),[6.0,.35,.65],C.steelDark,0,0,angle(s))}
+for(let s=-12;s<FINISH;s+=10)columnAt(s);
+box([0,FLOOR-.17,-185],[130,.3,440],C.floor,0);
+for(let s=-28;s<410;s+=4){box([0,FLOOR+.006,-s],[128,.012,.035],C.floorLine);if(s%8===0)for(let x=-60;x<=60;x+=4)box([x,FLOOR+.005,-s-4],[.032,.011,8],C.floorLine)}
+// Walls, large industrial windows, kitchen shelves, tiled counters.
+for(let side of [-1,1]){
+box([side*37,4,-185],[.7,15,440],[.86,.91,.86]);box([side*36.45,FLOOR+1.0,-185],[.4,2,440],[.35,.67,.64]);for(let s=0;s<410;s+=16){box([side*36.5,5,-s],[.45,12,.37],C.rim);box([side*36.25,7.6,-s-4],[.16,3.3,6.8],[.59,.79,.80],3);box([side*36.1,7.6,-s-4],[.15,3.4,.15],C.white);box([side*36.1,7.6,-s-4],[.15,.14,6.8],C.white);}
+}
+function stackPlates(pos,n,c){for(let i=0;i<n;i++)plate([pos[0],pos[1]+i*.22,pos[2]],.9,c,0,0,0,12)}
+function counter(s,side){let p=path(s,side*10,0),x=p[0],z=p[2],y=FLOOR+2.1;box([x,y-1.0,z],[5.3,2,8.6],C.teal);box([x,y+.07,z],[5.7,.24,9.0],C.woodLight);for(let j=-3;j<=3;j+=3)box([x-side*2.66,y-.85,z+j],[.14,1.4,2.65],C.rim);let top=y+.20;for(let i=0;i<3;i++)stackPlates([x+(i-1)*1.4,top,z-2.5],2+i,[C.red,C.white,C.yellow][i]);box([x,top+.15,z+1.1],[2.8,.25,2],C.wood);sushi([x-.6,top+.27,z+.6],0,.8);sushi([x+.7,top+.27,z+1.5],1,.8)}
+function pipes(s,side){let p=path(s,side*8,0),x=p[0],z=p[2];let h=waterY(s)+2.5;let col=(Math.floor(s/18)%2===0)?C.red:C.yellow;tube([x,FLOOR,z],[x,h,z],.50,col,14);tube([x,h,z],[x+side*5,h,z],.5,col,14);ball([x,h,z],.51,col,[1,1,1],12,7);for(let j=FLOOR+1;j<h;j+=3)cyl([x,j,z],.62,.19,C.steel,14);cyl([x,FLOOR+.15,z],.82,.29,C.steelDark,16);box([x+side*4.4,h-1,z],[2.6,2.0,1.8],C.rim);box([x+side*4.37,h-1,z+1],[.8,.5,.12],C.teal);for(let k=0;k<3;k++)ball([x+side*4.8+k*.27,h-1.55,z+1.05],.1,k===0?C.red:C.yellow,[1,1,.6])}
+for(let s=-1;s<390;s+=18){let side=(Math.floor(s/18)%2)?1:-1;pipes(s,side);counter(s+5,-side);}
+// Keep the camera corridor open above the player; decorative waterways sit much higher.
+function overhead(s){let p=path(s,0,8.0),y=p[1],z=p[2],x=p[0];box([x,y-.16,z],[24,.30,2.2],C.steel);box([x,y+.01,z],[24,.06,1.72],C.water,1);for(let j of [-1,1]){box([x,y+.20,z+j*.98],[24,.43,.18],C.rim);box([x,y+.44,z+j*.98],[24,.12,.29],C.teal);box([x+j*10,y-2.0,z],[.45,3.9,.46],C.steelDark);tube([x+j*10,y-.3,z],[x+j*10,FLOOR,z],.19,C.steel);}}
+for(let s of [13,127,216,344])overhead(s);
+// Small, raised discharge nozzles replace the bulky blocks that covered the view.
+function chute(s,xOff){let p=path(s,xOff,7.2);box(p,[1.46,.34,1.36],C.steelDark);box(add(p,[0,.22,.03]),[1.60,.12,1.48],C.red);for(let side of [-1,1])box(add(p,[side*.79,-.06,0]),[.12,.29,1.43],C.rim);tube(add(p,[0,.24,0]),add(p,[0,1.52,0]),.31,C.steel,14);box(add(p,[0,-.18,.02]),[1.28,.04,1.18],C.black)}
+for(let [s,x] of [[53,1.25],[64,-1.08],[77,.1],[100,-1.45]])chute(s,x);
+function arrow(s,off,direction,col){let p=path(s,off,.026),x=p[0],y=p[1],z=p[2],p2=(a,b)=>[x+a*direction,y,z+b];tri(p2(.7,0),p2(-.2,-.65),p2(-.2,.65),col,3);quad(p2(-.2,-.21),p2(-.85,-.21),p2(-.85,.21),p2(-.2,.21),col,3)}
+for(let s of [137,140,143]){arrow(s,-2,-1,C.teal);arrow(s,2,1,C.red)}
+// Physical fork post, green lane and coral waste lane.
+for(let branch of [false,true]){let s=153;const p=path(s,0,2.4,branch);for(let x of [-2.04,2.04])box(add(p,[x,-1.18,0]),[.19,2.43,.19],C.steelDark); box(add(p,[0,.22,0]),[4.5,.55,.29],branch?C.red:C.teal)}
+let bin=path(182,0,-.65,true);box(add(bin,[0,-.35,-2.1]),[6,.6,6.5],C.redDark);for(let side of [-1,1])box(add(bin,[side*2.98,.45,-2.1]),[.3,1.5,6.5],C.red);box(add(bin,[0,.43,-5.15]),[6,1.5,.3],C.red);box(add(bin,[0,-.14,-2.1]),[5.6,.05,6.1],C.wood);
+for(let j=0;j<6;j++)sushi(add(bin,[(rand()-.5)*4,.13,-2.1+(rand()-.5)*4]),j%4,.75,j);
+function gateFrame(s){let p=path(s,0,1.5);for(let i of [-1,1]){box(add(p,[i*3.3,-.25,0]),[.7,3.2,.75],C.teal);box(add(p,[i*3.3,1.45,0]),[.95,.42,.95],C.yellow)}box(add(p,[0,1.45,0]),[7.4,.55,.7],C.yellow);for(let i=-3;i<4;i++)box(add(p,[i,.1+1.45,.36]),[.48,.45,.05],i%2===0?C.black:C.yellow)}
+for(let s of [252,265,280,297,305])gateFrame(s);
+// A genuine deep sink with rolled steel edges, faucet, bubbly water and drain.
+const end=path(FINISH,0,-1.26);let sink=[end[0],end[1],end[2]-5.9];
+box(add(sink,[0,-1.4,0]),[12.2,1.12,12.5],C.steelDark);
+box(add(sink,[0,-.45,0]),[11.4,.08,11.8],C.water,1);
+for(let side of [-1,1]){box(add(sink,[side*5.9,.0,0]),[.6,2.1,12.5],C.inner);box(add(sink,[side*5.9,1.07,0]),[.84,.2,12.5],C.rim)}
+box(add(sink,[0,0,-6.1]),[12.3,2,.65],C.inner);box(add(sink,[0,1.08,-6.1]),[12.55,.22,.9],C.rim);for(let sx of [-1,1])box(add(sink,[sx*4.25,0,6.1]),[3.6,2,.65],C.inner);tube(add(sink,[0,1,-6.6]),add(sink,[0,6,-6.6]),.43,C.steel,20,2);tube(add(sink,[0,6,-6.6]),add(sink,[0,6,-2.9]),.43,C.steel,20,2);ball(add(sink,[0,6,-6.6]),.44,C.steel,[1,1,1],12,6,2);tube(add(sink,[0,6,-2.9]),add(sink,[0,5.45,-2.9]),.43,C.steel,20,2);cyl(add(sink,[0,-.38,-.9]),1.0,.12,C.steelDark,22);for(let j=0;j<5;j++)box(add(sink,[0,-.30,-.9+(j-2)*.31]),[1.7,.04,.07],C.rim);
+// The restaurant counter has a real open return slot directly above the flume.
+const introRoot=path(-8,0,3.35), introYaw=angle(-8);
+const localIntro=(x,y,z)=>add(introRoot,rot([x,y,z],0,introYaw,0));
+function introBox(x,y,z,l,h,d,c){box(localIntro(x,y,z),[l,h,d],c,0,0,introYaw)}
+for(let side of [-1,1]){
+ introBox(side*4.35,-.15,0,5.7,.34,8.5,C.woodLight);
+ introBox(side*4.35,-1.58,0,5.5,2.55,8.2,C.wood);
+ // cabinet front and legs; open center below the slot
+ introBox(side*6.8,-2.1,0,.35,4.5,7.9,C.teal);
+ introBox(side*4.45,-.44,4.17,5.5,.24,.17,C.wood);
+}
+for(let side of [-1,1]){
+ introBox(0,-.15,side===1?2.96:-1.93,3.12,.34,side===1?2.68:.36,C.woodLight);
+ introBox(side*1.56,.035,0,.24,.16,3.55,C.rim);
+ introBox(0,.035,side*1.75,3.35,.16,.24,C.rim);
+ introBox(side*1.53,-1.24,0,.15,2.48,3.50,C.inner);
+}
+// Stainless steel guide lip under the opening leading directly to running water.
+for(let side of [-1,1]){
+ tube(localIntro(side*1.48,-.06,1.72),localIntro(side*1.48,-2.8,-1.72),.12,C.steel,12);
+ introBox(side*1.5,-2.46,-.04,.20,.25,3.25,C.steelDark);
+}
+// Minimal restaurant set dressing: tea, chopsticks, empty sushi plates, soy sauce.
+stackPlates(localIntro(4.1,.17,-1.75),3,C.yellow);
+stackPlates(localIntro(5.7,.17,.1),2,C.teal);
+cyl(localIntro(-5.35,.47,-1.85),.37,.65,C.white,18,0,0,0,2,.44);
+cyl(localIntro(-5.35,.80,-1.85),.38,.04,C.teal,18);
+introBox(-4.4,.10,2.33,1.7,.18,1.1,C.teal);
+for(let k of [-.14,.14])tube(localIntro(-5.05,.27,2.33+k),localIntro(-3.72,.27,2.33+k),.045,C.wood,8);
+cyl(localIntro(4.9,.55,2.23),.29,.84,C.black,16,0,0,0,0,.24);
+cyl(localIntro(4.9,1.03,2.23),.27,.15,C.red,16);
+introBox(4.9,.63,2.48,.37,.37,.025,C.white);
+// Other dining tables feed into the same flume via elevated open return chutes.
+const dropPorts=[
+ {s:33,side:-1,min:"normal",c:C.yellow},{s:70,side:1,min:"easy",c:C.teal},
+ {s:96,side:-1,min:"hard",c:C.pink},{s:169,side:-1,min:"normal",c:C.teal},
+ {s:194,side:1,min:"easy",c:C.yellow},{s:235,side:-1,min:"hard",c:C.white},
+ {s:267,side:1,min:"normal",c:C.pink},{s:312,side:-1,min:"easy",c:C.teal},
+ {s:364,side:1,min:"normal",c:C.yellow},{s:373,side:-1,min:"hard",c:C.pink}
+];
+function returnPort(o){
+ const s=o.s,side=o.side, pp=(ds,x,y)=>path(s+ds,x*side,y);
+ // Small customer table and a sloped stainless steel return channel with an open top.
+ box(pp(0,6.1,3.72),[3.1,.32,3.45],C.woodLight,0,0,angle(s));
+ for(let ds of [-1.15,1.15]){
+   let q=pp(ds,6.55,3.4),h=q[1]-FLOOR;
+   box([q[0],FLOOR+h/2,q[2]],[.33,h,.33],C.steelDark);
+ }
+ const a=5.3,b=2.03,yA=3.67,yB=2.48,w=1.16;
+ quad(pp(-w,a,yA),pp(w,a,yA),pp(w,b,yB),pp(-w,b,yB),C.inner,2);
+ quad(pp(-w,a,yA-.18),pp(-w,b,yB-.18),pp(w,b,yB-.18),pp(w,a,yA-.18),C.steelDark);
+ for(let ds of [-w,w]){
+  quad(pp(ds,a,yA-.05),pp(ds,b,yB-.05),pp(ds,b,yB+.30),pp(ds,a,yA+.30),C.rim);
+  tube(pp(ds,a,yA+.30),pp(ds,b,yB+.30),.095,C.steel,10,2);
+ }
+ tube(pp(-w,b,yB),pp(w,b,yB),.105,C.rim,14,2);
+ box(pp(0,5.47,4.0),[.25,.41,2.67],C.teal,0,0,angle(s));
+ // Red/green indicator panel beside each chute, not a hazard.
+ box(pp(1.33,5.3,3.93),[.52,.52,.43],C.steelDark,0,0,angle(s));
+ ball(pp(1.37,5.25,4.22),.18,C.teal,[1,.55,1],10,6,3);
+ // A small stack of dishes on the customer table.
+ stackPlates(pp(-.3,6.58,3.91),2,o.c);
+ cyl(pp(.98,6.55,4.13),.24,.43,C.white,14,0,0,0,2,.28);
+}
+for(let o of dropPorts)returnPort(o);
+// Split static meshes along the waterway so distant scenery is culled.
+let staticChunks=[],buckets=new Map();
+for(let i=0;i<data.length;i+=30){
+ let z1=-data[i+2],z2=-data[i+12],z3=-data[i+22],lo=Math.min(z1,z2,z3),hi=Math.max(z1,z2,z3);
+ let id=hi-lo>45?"long":Math.floor((z1+z2+z3)/3/20);
+ let arr=buckets.get(id);if(!arr){arr=[];buckets.set(id,arr)};for(let j=0;j<30;j++)arr.push(data[i+j]);
+}
+let totalStaticVertices=data.length/10;data=[];
+for(let [id,arr] of buckets){let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);staticChunks.push({id,buf,count:arr.length/10});}buckets.clear();
+
+let dynamicBuffer=gl.createBuffer();
+function renderBuffer(buf,count){gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(let [l,n,o] of [[loc.p,3,0],[loc.n,3,3],[loc.c,3,6],[loc.m,1,9]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,40,o*4)}gl.drawArrays(gl.TRIANGLES,0,count)}
+// --- Game simulation ---
+const DIFFICULTIES={
+ easy:{label:"簡單",short:"輕鬆漂流",hp:4,speed:.79,obstacleSpeed:.73,hitScale:.82,inv:1.65,dropSlide:1.1,dropFall:.83,desc:"較慢水流・較少障礙・4 格耐久"},
+ normal:{label:"普通",short:"標準漂流",hp:3,speed:1,obstacleSpeed:1,hitScale:1,inv:1.25,dropSlide:.90,dropFall:.73,desc:"標準水流・落盤障礙・3 格耐久"},
+ hard:{label:"困難",short:"高速挑戰",hp:2,speed:1.23,obstacleSpeed:1.29,hitScale:1.03,inv:.85,dropSlide:.68,dropFall:.59,desc:"高速水流・額外障礙・2 格耐久"}
+};
+let selectedDifficulty="normal";
+try{const saved=localStorage.getItem("sara-difficulty");if(DIFFICULTIES[saved])selectedDifficulty=saved}catch(e){}
+const difficulty=()=>DIFFICULTIES[selectedDifficulty];
+const enabledDrop=o=>o.min==="easy" || o.min==="normal"&&selectedDifficulty!=="easy" || o.min==="hard"&&selectedDifficulty==="hard";
+function resetDrops(){for(let o of dropPorts){Object.assign(o,{startTime:null,landed:false,ended:false,used:false,type:"incoming",lane:o.side*(.88+rand()*.66),drift:.22+rand()*.28})}}
+resetDrops();
+const keys=new Set(), game={mode:"menu",s:0,x:0,vx:0,speed:8.7,hp:3,t:0,stage:0,hop:0,hopV:0,hopCooldown:0,inv:0,shake:0,branch:false,fork:false,done:false,reason:"",bannerTimer:0,spin:0,introTime:0,introSplashed:false}, particles=[];
+const obstacles=[
+ {s:12,x:-1.25,type:"plate",c:C.yellow},{s:26,x:1.3,type:"plate",c:C.teal},{s:39,x:-.25,type:"sushi",kind:1},
+ {s:53,x:1.25,type:"fall",kind:0},{s:64,x:-1.08,type:"fall",kind:3},{s:77,x:.1,type:"fall",kind:2},{s:89,x:1.2,type:"fall",kind:1},{s:100,x:-1.45,type:"fall",kind:0},{s:108,x:1.2,type:"sushi",kind:3},
+ {s:125,x:.85,type:"plate",c:C.red},{s:177,x:-1.35,type:"sushi",kind:0},{s:187,x:.35,type:"plate",c:C.yellow},{s:200,x:1.05,type:"plate",c:C.teal},{s:215,x:-1.2,type:"sushi",kind:2},{s:232,x:.95,type:"plate",c:C.red},{s:241,x:-.6,type:"sushi",kind:1},
+ {s:252,x:0,type:"gate",phase:0},{s:265,x:0,type:"gate",phase:2.2},{s:280,x:0,type:"gate",phase:4.1},{s:297,x:0,type:"gate",phase:.7},{s:305,x:0,type:"gate",phase:2.8},
+ {s:320,x:-1.7,type:"moving",phase:.3,c:C.yellow},{s:331,x:.8,type:"moving",phase:2,c:C.teal},{s:343,x:1.0,type:"moving",phase:4.4,c:C.red},{s:354,x:-1.0,type:"moving",phase:1.2,c:C.yellow},{s:366,x:.0,type:"moving",phase:3.8,c:C.teal}
+];
+const easyOmissions=new Set([26,53,77,89,108,125,187,215,241,265,297,331,354]);
+for(const o of obstacles)if(easyOmissions.has(o.s))o.minDifficulty="normal";
+obstacles.push(
+ {s:32,x:-1.35,type:"sushi",kind:3,minDifficulty:"hard"},
+ {s:59,x:-1.25,type:"fall",kind:2,minDifficulty:"hard"},
+ {s:83,x:1.45,type:"sushi",kind:0,minDifficulty:"hard"},
+ {s:97,x:.7,type:"plate",c:C.yellow,minDifficulty:"hard"},
+ {s:120,x:-1.25,type:"sushi",kind:1,minDifficulty:"hard"},
+ {s:211,x:.75,type:"plate",c:C.red,minDifficulty:"hard"},
+ {s:224,x:-1.35,type:"sushi",kind:2,minDifficulty:"hard"},
+ {s:288,x:1.15,type:"plate",c:C.teal,minDifficulty:"hard"},
+ {s:337,x:-.9,type:"moving",phase:2.5,c:C.red,minDifficulty:"hard"},
+ {s:359,x:1.1,type:"sushi",kind:3,minDifficulty:"hard"}
+);
+obstacles.sort((a,b)=>a.s-b.s);
+const enabledObstacle=o=>!o.minDifficulty || (o.minDifficulty==="normal"&&selectedDifficulty!=="easy") || (o.minDifficulty==="hard"&&selectedDifficulty==="hard");
+let muted=false,audioCtx=null;function tone(freq,dur,vol=.045,type="sine",end=freq){if(muted)return;try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(20,end),audioCtx.currentTime+dur);g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
+function fx(kind){if(kind==="clink"){tone(780,.12,.035,"triangle",510);tone(1450,.06,.018,"sine",1000)}else if(kind==="hit"){tone(440,.12,.11,"triangle",135);tone(125,.18,.08,"sine",60)}else if(kind==="hop")tone(350,.15,.04,"sine",800);else if(kind==="splash"){tone(180,.16,.05,"triangle",80);tone(780,.09,.018,"triangle",250)}else if(kind==="checkpoint"){tone(660,.13,.035,"sine",880);setTimeout(()=>tone(910,.20,.032,"sine",1100),100)}else if(kind==="win"){tone(440,.22,.06,"triangle");setTimeout(()=>tone(660,.23,.06,"triangle"),130);setTimeout(()=>tone(880,.38,.06,"triangle"),260)}else if(kind==="lose")tone(280,.38,.06,"triangle",90)}
+let records={};try{records=JSON.parse(localStorage.getItem("sara-best-by-difficulty")||"{}")||{};const old=JSON.parse(localStorage.getItem("sara-best")||"null");if(old&&!records.normal)records.normal=old}catch(e){records={}}
+const timeFormat=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0");
+function record(){let best=records[selectedDifficulty];return best?difficulty().label+"最佳紀錄 "+timeFormat(best.time)+" · "+"●".repeat(clamp(best.hp,0,difficulty().hp))+"○".repeat(clamp(difficulty().hp-best.hp,0,difficulty().hp)):""}
+function setPanel(content){$("panel").innerHTML=content;$("overlay").classList.remove("hidden")}
+function selectDifficulty(id){if(!DIFFICULTIES[id])return;selectedDifficulty=id;try{localStorage.setItem("sara-difficulty",id)}catch(e){}
+ document.querySelectorAll("[data-diff]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.diff===id)));
+ $("difficultyDesc").textContent=difficulty().desc;$("bestRecord").textContent=record();game.hp=difficulty().hp;
+}
+function menu(){game.mode="menu";game.s=0;game.x=0;game.speed=8.7*difficulty().speed;game.branch=false;game.hp=difficulty().hp;game.t=0;game.stage=0;game.hop=0;game.shake=0;game.inv=0;game.spin=0;resetDrops();particles.length=0;keys.clear();showHUD(false);$("cinema").classList.remove("active");$("banner").classList.remove("visible");$("pause").disabled=true;setPanel(`<div class="menu-tag"><i class="dot"></i> 水道冒險 · 3D 闖關</div><h1 class="game-name">藏壽的浮力盤</h1><div class="en-title">SARA SPLASH!</div><p class="intro">吃完的壽司盤被送進回收口。乘著水流，閃過廚餘、其他客人投入的盤子和機械閘門，找到通往洗碗槽的正確水道。</p><div class="difficulty"><label id="difficultyLabel">選擇難度</label><div class="difficulty-grid" role="group" aria-labelledby="difficultyLabel">${Object.entries(DIFFICULTIES).map(([id,d])=>`<button class="difficulty-btn" data-diff="${id}" aria-pressed="${id===selectedDifficulty}">${d.label}<small>${d.short}</small></button>`).join("")}</div><div id="difficultyDesc" class="difficulty-desc">${difficulty().desc}</div></div><div class="control-list"><span><kbd class="key">A</kbd><kbd class="key">D</kbd><b>左右轉向</b></span><span><kbd class="key">W</kbd><b>加速</b><kbd class="key">S</kbd><b>減速</b></span><span><kbd class="key">Space</kbd><b>抬起盤緣</b></span><span><kbd class="key">P</kbd><b>暫停遊戲</b></span></div><button class="primary" id="start">開始漂流</button><div class="best" id="bestRecord">${record()}</div><div class="menu-foot">六段水道 · 支援手機觸控</div>`);$("start").onclick=start;document.querySelectorAll("[data-diff]").forEach(el=>el.onclick=()=>selectDifficulty(el.dataset.diff))}
+function showHUD(show){$("hud").style.display=show?"flex":"none";$("tutorial").style.display=show?"flex":"none";$("touchControls").classList.toggle("play",show);$("driftHint").style.display="none"}
+function start(){Object.assign(game,{mode:"intro",s:-8,x:0,vx:0,speed:8.7*difficulty().speed,hp:difficulty().hp,t:0,stage:0,hop:0,hopV:0,hopCooldown:0,inv:0,shake:0,branch:false,fork:false,done:false,reason:"",bannerTimer:0,spin:0,introTime:0,introSplashed:false});for(let o of obstacles)o.used=false;resetDrops();particles.length=0;keys.clear();$("pause").disabled=true;$("overlay").classList.add("hidden");showHUD(false);$("banner").classList.remove("visible");$("cinema").classList.add("active");$("cinemaCaption").textContent="收盤時間到了";viewEye=null;viewTarget=null;fx("clink")}
+function beginPlay(skipped=false){if(game.mode!=="intro")return;game.mode="play";game.s=0;game.x=0;game.t=0;game.vx=0;game.speed=8.7*difficulty().speed;game.hop=game.hopV=0;game.hp=difficulty().hp;keys.clear();$("cinema").classList.remove("active");$("pause").disabled=false;$("hearts").innerHTML='<i class="health"></i>'.repeat(difficulty().hp);$("healthLabel").textContent="盤子耐久 · "+difficulty().label;showHUD(true);banner(stages[0].tip,"good",3.2);if(skipped){viewEye=null;viewTarget=null;particles.length=0;fx("splash");spawnSplash(path(0,0,.13),14)}updateHUD()}
+$("skipIntro").onclick=()=>beginPlay(true);
+function pause(){if(game.mode==="play"){game.mode="paused";keys.clear();$("banner").classList.remove("visible");$("touchControls").classList.remove("play");setPanel(`<div class="result-title">休息一下</div><p class="result-copy">盤子正在水道中等你。</p><div class="results"><div class="result-tile"><span>目前區域</span><strong style="font-size:17px">${stages[game.stage].name}</strong></div><div class="result-tile"><span>漂流時間</span><strong>${timeFormat(game.t)}</strong></div></div><button class="primary" id="resume">繼續漂流</button><button class="secondary" id="restart">重新開始</button><button class="secondary" id="home">返回主畫面</button>`);$("resume").onclick=resume;$("restart").onclick=start;$("home").onclick=menu}else if(game.mode==="paused")resume()}
+function resume(){if(game.mode!=="paused")return;game.mode="play";$("overlay").classList.add("hidden");showHUD(true);keys.clear()}
+function finish(win,reason){if(game.mode!=="play")return;game.mode=win?"win":"lose";game.reason=reason;keys.clear();$("pause").disabled=true;$("banner").classList.remove("visible");$("touchControls").classList.remove("play");$("tutorial").style.display="none";showSigns(false);let newBest=false,best=records[selectedDifficulty];if(win&&(!best||game.hp>best.hp||game.hp===best.hp&&game.t<best.time)){records[selectedDifficulty]={time:game.t,hp:game.hp};newBest=true;try{localStorage.setItem("sara-best-by-difficulty",JSON.stringify(records))}catch(e){}}
+fx(win?"win":"lose");if(win)spawnSplash(path(FINISH+2,0,-.1),60,C.foam);setPanel(`<div class="menu-tag"><i class="dot" style="background:${win?'#2da18e':'#e96d51'}"></i>${win?'洗碗槽抵達':'漂流中斷'} · ${difficulty().label}難度</div><div class="result-title">${win?'完美落水！':'噗通！'}</div><p class="result-copy">${win?'你成功穿越回收水道，平安抵達洗碗槽！':reason}</p><div class="results"><div class="result-tile"><span>漂流時間</span><strong>${timeFormat(game.t)}</strong></div><div class="result-tile"><span>${win?'剩餘耐久':'完成進度'}</span><strong>${win?game.hp+' / '+difficulty().hp:Math.floor(game.s/FINISH*100)+'%'}</strong></div></div>${newBest?'<div class="best">★ 新的最佳紀錄！</div>':''}<button class="primary" id="again">${win?'再漂一次':'再試一次'}</button><button class="secondary" id="back">返回主畫面</button>`);$("again").onclick=start;$("back").onclick=menu}
+function banner(msg,type="",dur=2.8){$("banner").textContent=msg;$("banner").className="visible "+type;game.bannerTimer=dur}
+function updateHUD(){let percent=Math.min(100,Math.round(game.s/FINISH*100));$("stageNum").textContent=String(game.stage+1).padStart(2,"0")+" / 06";$("stageTitle").textContent=stages[game.stage].name;$("percent").textContent=percent+"%";$("bar").style.width=percent+"%";$("timer").textContent=timeFormat(game.t);$("speed").textContent="水流 "+game.speed.toFixed(1)+" m/s";[...$("hearts").children].forEach((el,i)=>el.classList.toggle("off",i>=game.hp));[...$("markers").children].forEach((el,i)=>{el.className=i===game.stage?"active":i<game.stage?"done":""})}
+function spawnSplash(p,n=12,c=C.foam){for(let i=0;i<n;i++){let a=rand()*TAU,r=.5+rand()*2.1;particles.push({p:[...p],v:[Math.cos(a)*r,.8+rand()*3,Math.sin(a)*r],life:.35+rand()*.55,max:1,c,r:.045+rand()*.075})}}
+function obstacleX(o,t){let f=difficulty().obstacleSpeed;if(o.type==="gate")return Math.sin(t*1.75*f+o.phase)*1.95;if(o.type==="moving")return clamp(o.x+Math.sin(t*1.35*f+o.phase)*1.25,-2.1,2.1);return o.x}
+// Incoming plates are independent moving hazards: slide, fall, splash, then drift.
+function dropPose(o,time=game.t){
+ if(o.startTime===null||o.ended)return null;
+ const age=Math.max(0,time-o.startTime),slide=difficulty().dropSlide,fall=difficulty().dropFall,total=slide+fall;
+ if(age<slide){
+  let u=smooth(0,slide,age),x=lerp(o.side*5.25,o.side*2.03,u),h=lerp(3.86,2.67,u);
+  return {phase:"slide",age,s:o.s,x,h,rx:.06*Math.sin(u*Math.PI),rz:-o.side*.32,ry:angle(o.s)};
+ }
+ if(age<total){
+  let u=clamp((age-slide)/fall,0,1),x=lerp(o.side*2.03,o.lane,u),h=lerp(2.67,.18,u*u);
+  return {phase:"fall",age,s:o.s+.36*u,x,h,rx:.50*Math.sin(u*Math.PI),rz:-o.side*.34*Math.sin(u*Math.PI),ry:angle(o.s)+u*1.15};
+ }
+ let a=age-total,ss=o.s+.36+a*3.2*difficulty().speed,xx=clamp(o.lane-o.side*o.drift*(1-Math.exp(-a*.85))+.10*Math.sin(a*2.1),-2.0,2.0);
+ return {phase:"float",age:a,s:ss,x:xx,h:.16+.12*Math.sin(a*9)*Math.exp(-a*2),rx:.09*Math.sin(a*5)*Math.exp(-a),rz:.18*Math.sin(a*7)*Math.exp(-a*1.3),ry:angle(ss)+a*.7};
+}
+function updateDrops(dt){
+ if(game.branch||game.mode!=="play")return;
+ for(let o of dropPorts){
+  if(!enabledDrop(o)||o.ended)continue;
+  if(o.startTime===null){
+   let lead=Math.max(11,game.speed*(difficulty().dropSlide+difficulty().dropFall+1.05));
+   if(game.s>=o.s-1.0){o.ended=true;continue}
+   if(game.s>=o.s-lead){
+    o.startTime=game.t;
+    if(game.bannerTimer<2.25){banner((o.side<0?"左側":"右側")+"有客人投入盤子！","warn",1.75)}
+   }else continue;
+  }
+  let q=dropPose(o);if(!q)continue;
+  if(q.phase==="float"&&!o.landed){
+   o.landed=true;
+   spawnSplash(path(o.s+.36,o.lane,.16),22,C.foam);
+   if(Math.abs(game.s-o.s)<18)fx("splash");
+  }
+  if(q.s>FINISH+2||game.s-q.s>7){o.ended=true;continue}
+  if(q.phase==="float"&&!o.used&&Math.abs(q.s-game.s)<1.28&&Math.abs(q.x-game.x)<1.56*difficulty().hitScale&&game.hop<.63){
+   o.x=q.x;hit(o);if(game.mode!=="play")return;
+  }
+ }
+}
+function fallHeight(o,s){return Math.max(0,(o.s-s-10)*.28)}
+function hit(o){if(game.inv>0)return;o.used=true;game.hp--;game.inv=difficulty().inv;game.shake=.36;game.speed*=.54;game.vx=(game.x>obstacleX(o,game.t)?1:-1)*2.4;game.spin+=.65;spawnSplash(path(game.s,game.x,.3,game.branch),16);fx("hit");$("flash").classList.add("on");setTimeout(()=>$("flash").classList.remove("on"),80);if(game.hp<=0){finish(false,"盤子撞裂了！試著減速，提前轉向避開障礙。")}else banner(o.type==="incoming"?"被其他客人的盤子撞到！耐久 -1":"碰撞！盤子耐久 -1","warn",1.6)}
+function keyDown(k){if(game.mode==="intro"){if(k===" "||k==="enter"||k==="escape")beginPlay(true);return}if(k==="p"||k==="escape"){pause();return}keys.add(k);if(k===" "&&game.mode==="play"&&game.hopCooldown<=0&&game.hop<=.05){game.hopV=4.5;game.hopCooldown=1.3;fx("hop")}if(k==="enter"){if(game.mode==="menu"||game.mode==="lose"||game.mode==="win")start();else if(game.mode==="paused")resume()}}
+const keyMap={"ArrowLeft":"a","ArrowRight":"d","ArrowUp":"w","ArrowDown":"s","Spacebar":" "};
+window.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&e.target&&e.target.tagName==="BUTTON"&&game.mode!=="play")return;let k=keyMap[e.key]||e.key.toLowerCase();if(["a","d","w","s"," ","p","escape","enter"].includes(k)){e.preventDefault();if(!e.repeat)keyDown(k)}});
+window.addEventListener("keyup",e=>keys.delete(keyMap[e.key]||e.key.toLowerCase()));
+window.addEventListener("blur",()=>{keys.clear();if(game.mode==="play")pause()});
+document.querySelectorAll(".touch").forEach(b=>{let k=b.dataset.key;const startTouch=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add("held");keyDown(k)};const stop=e=>{b.classList.remove("held");keys.delete(k)};b.addEventListener("pointerdown",startTouch);b.addEventListener("pointerup",stop);b.addEventListener("pointercancel",stop);b.addEventListener("lostpointercapture",stop)});
+$("pause").onclick=pause;$("sound").onclick=()=>{muted=!muted;$("soundwave").setAttribute("d",muted?"M16 9l5 6m0-6l-5 6":"M16 8q5 4 0 8M19 5q8 7 0 14");$("sound").setAttribute("aria-label",muted?"開啟音效":"關閉音效");if(!muted)fx("splash")};
+const INTRO_DURATION=4.35;
+function introPose(t){
+ if(t<1.65){let u=smooth(.18,1.65,t),x=lerp(-3.35,0,u),y=.29+.50*Math.sin(u*Math.PI)+.16*u;return {s:-8,x,pos:localIntro(x,y,0),rx:.04+.10*Math.sin(u*Math.PI),rz:-.085*Math.sin(u*Math.PI),ry:introYaw,localY:y}}
+ if(t<2.45){let u=clamp((t-1.65)/.8,0,1),rise=lerp(3.35+.45,.19,u*u);return {s:-8,x:0,pos:path(-8,0,rise),rx:.04+.65*Math.sin(u*Math.PI),rz:.32*Math.sin(u*Math.PI),ry:introYaw,localY:rise-3.35}}
+ let u=clamp((t-2.45)/(INTRO_DURATION-2.45),0,1),ss=-8+8*(.43*u+.57*u*u);return {s:ss,x:0,pos:path(ss,0,.19+.095*Math.sin((t-2.45)*13)*Math.exp(-(t-2.45)*2.2)),rx:.09*Math.cos((t-2.45)*10)*Math.exp(-(t-2.45)*3),rz:.12*Math.cos((t-2.45)*11)*Math.exp(-(t-2.45)*3),ry:angle(ss),localY:-3.16}
+}
+function updateIntro(dt){let prev=game.introTime;game.introTime=Math.min(INTRO_DURATION,prev+dt);let pose=introPose(game.introTime);game.s=pose.s;
+ if(prev<1.65&&game.introTime>=1.65){$("cinemaCaption").textContent="盤子落入回收口";fx("clink")}
+ if(prev<2.45&&game.introTime>=2.45){game.introSplashed=true;$("cinemaCaption").textContent="順流出發！";spawnSplash(path(-8,0,.12),70,C.foam);fx("splash");game.shake=.24}
+ game.shake=Math.max(0,game.shake-dt);
+ if(game.introTime>=2.45&&rand()<dt*30)spawnSplash(path(game.s-.5,0,.10),1,C.foam);
+ if(game.introTime>=INTRO_DURATION)beginPlay();
+}
+function update(dt){
+if(game.mode==="intro"){updateIntro(dt);return}
+if(game.mode!=="play")return;
+game.t+=dt;game.inv=Math.max(0,game.inv-dt);game.hopCooldown=Math.max(0,game.hopCooldown-dt);game.shake=Math.max(0,game.shake-dt);
+let steer=(keys.has("d")?1:0)-(keys.has("a")?1:0), base=8.9+(game.stage===3?1.5:game.stage===5?1:0);
+let targetSpeed=(base+(keys.has("w")?4.1:0)-(keys.has("s")?3.9:0))*difficulty().speed;
+game.speed=lerp(game.speed,targetSpeed,1-Math.exp(-dt*2.0));game.vx+=steer*12*dt;game.vx*=Math.exp(-dt*3.5);game.vx+=Math.sin(game.s*.055)*.20*dt;
+let lastS=game.s;game.s+=game.speed*dt;game.x+=game.vx*dt;
+let limit=(game.branch?2:width(game.s))-.86;if(Math.abs(game.x)>limit){game.x=Math.sign(game.x)*limit;game.vx*= -.25;game.speed*=.997}
+if(game.hopV!==0||game.hop>0){game.hop+=game.hopV*dt;game.hopV-=10.6*dt;if(game.hop<0){game.hop=game.hopV=0;spawnSplash(path(game.s,game.x,.08,game.branch),9);fx("splash")}}
+if(game.bannerTimer>0){game.bannerTimer-=dt;if(game.bannerTimer<=0)$("banner").classList.remove("visible")}
+let ix=stages.findLastIndex(st=>game.s>=st.s);if(ix!==game.stage){game.stage=ix;banner(stages[ix].tip,"good",3.4);fx("checkpoint")}
+if(!game.fork&&lastS<146&&game.s>=146){game.fork=true;game.branch=game.x>.32;if(game.branch){game.x=clamp(game.x-1.55,-1.1,1.1);banner("走錯了！水流把你帶往廚餘槽…","warn",4.5)}else{game.x=clamp(game.x+1.0,-1.8,1.8);banner("路線正確！前往洗碗槽","good",2.6);fx("checkpoint")}}
+if(game.branch){if(game.s>=181){spawnSplash(path(182,game.x,.2,true),35);finish(false,"滑錯軌道了！你被沖到了廚餘槽，下一次請在分岔口往綠色水道（左側）移動。")}}
+else{
+for(let o of obstacles){if(!enabledObstacle(o)||o.used||Math.abs(o.s-game.s)>1.25)continue;let half=o.type==="gate"?1.0:o.type==="plate"||o.type==="moving"?1.56:1.35;if(Math.abs(obstacleX(o,game.t)-game.x)<half*difficulty().hitScale&&(game.hop<.63||o.type==="gate")){hit(o);if(game.mode!=="play")break;}
+else if(game.s>o.s+.9)o.used=true}
+if(game.mode==="play")updateDrops(dt);
+if(game.mode==="play"&&game.s>=FINISH+1){game.s=FINISH+1;finish(true,"")}
+}
+if(rand()<dt*19)spawnSplash(path(game.s-1.2,game.x,.08,game.branch),1);
+updateHUD();
+}
+// --- Dynamic visuals ---
+function drawOval(pos,rx,rz,col,mat=3){let seg=24;for(let i=0;i<seg;i++){let a=i*TAU/seg,b=(i+1)*TAU/seg;tri(pos,add(pos,[Math.cos(b)*rx,0,Math.sin(b)*rz]),add(pos,[Math.cos(a)*rx,0,Math.sin(a)*rz]),col,mat,[0,1,0])}}
+function waterRing(p,r,minor,col){let segs=24;for(let i=0;i<segs;i++){let a=i*TAU/segs,b=(i+1)*TAU/segs;const v=(r,a)=>add(p,[Math.cos(a)*r,0,Math.sin(a)*r*.80]);quad(v(r-minor,a),v(r-minor,b),v(r,b),v(r,a),col,1,[0,1,0])}}
+function drawIntroHand(t,q){
+ // Rounded original low-poly hand and sleeve; fingers hold the rim then release.
+ let u=smooth(1.65,2.19,t),x=t<1.65?q.x:-u*4.8,y=t<1.65?q.localY:.45+u*.55;
+ let skin=[.95,.66,.48],skinLight=[1,.74,.57], sleeve=C.teal;
+ let v=(a,b,c)=>localIntro(x+a,y+b,c);
+ let wrist=v(-1.68,.32,.05), elbow=v(-3.54,.41,.26);
+ tube(elbow,wrist,.29,skin,14);ball(wrist,.31,skin,[1,.89,.92],12,6);
+ tube(v(-4.45,.55,.38),v(-2.95,.40,.22),.43,sleeve,16);cyl(v(-2.96,.40,.22),.45,.17,C.white,14,0,0,Math.PI/2);
+ ball(v(-1.29,.22,.02),.40,skinLight,[1.13,.54,.88],13,8);
+ for(let j=0;j<4;j++){let f=-.31+j*.19;let a=v(-1.28,.20,f),b=v(-.86,.19,f-.018),c=v(-.68,.105+u*.15,f);tube(a,b,.105,skinLight,9);ball(b,.11,skinLight,[1,.95,.92],8,5);tube(b,c,.093,skinLight,9);ball(c,.093,skinLight,[1,.79,.93],8,5)}
+ let a=v(-1.39,.10,.30),b=v(-1.02,-.03,.41),c=v(-.82,-.08+u*.24,.35);tube(a,b,.13,skin,10);ball(b,.13,skin,[1,1,1],8,5);tube(b,c,.115,skinLight,9);ball(c,.12,skinLight,[1,1,1],8,5);
+}
+function drawDynamic(t,dt,viewS){data=[];
+ // Driftwood, foam, and directional water streaks in the visible channel.
+ let center=Math.floor(viewS/3)*3;
+ for(let s=center-12;s<center+92;s+=3){if(s<-15||s>FINISH)continue;for(let q=0;q<2;q++){let z=s+((t*(1.5+q*.2)+s*.83+q*1.2)%3+3)%3;let w=width(z);let x=Math.sin(s*1.15+q*2.31)*w*.76;let p=path(z,x,.016);let length=.8+.4*Math.sin(s*1.21+q);quad(add(p,[-.05,0,length]),add(p,[.08,0,length*.8]),add(p,[.10,0,-length*.5]),add(p,[-.02,0,-length*.5]),C.foam,1,[0,1,0]);if((Math.floor(s/3)+q)%3===0)waterRing(path(z,x+.15,.018),.16,.028,C.foam)}}
+ for(let o of obstacles){if(!enabledObstacle(o)||o.s<viewS-13||o.s>viewS+100)continue;let x=obstacleX(o,game.mode==="menu"?t:game.t), pos=path(o.s,x,.10);if(o.type==="plate"||o.type==="moving"){drawOval(path(o.s,x,.023),.87,.75,[.25,.57,.61],1);plate(add(pos,[0,.04+.025*Math.sin(t*3+o.s),0]),.81,o.c,.04*Math.sin(t*3+o.s),.07, t*.2)}
+ else if(o.type==="gate"){let top=path(o.s,x,1.5);tube(add(top,[0,1.2,0]),add(top,[0,-.85,0]),.125,C.steelDark,9);box(path(o.s,x,.63),[1.65,1.3,.64],C.red,0,.03,angle(o.s));box(path(o.s,x,1.24),[1.8,.22,.77],C.yellow,0,0,angle(o.s));for(let k of [-.54,0,.54])box(add(path(o.s,x,.68),[k,0,.34]),[.24,1.08,.035],C.yellow,0,-.21,angle(o.s));waterRing(path(o.s,x,.027),.95,.045,C.foam)}
+ else{let h=o.type==="fall"?Math.min(6.75,fallHeight(o,viewS)):0;if(h>0){drawOval(path(o.s,x,.022),.78,.55,[.28,.53,.54],1);waterRing(path(o.s,x,.026),1.09,.075,C.yellow)}if(h<.1)waterRing(path(o.s,x,.027),.74,.045,C.foam);sushi(add(pos,[0,h,0]),o.kind, o.type==="fall"?1:.92,angle(o.s)+Math.sin(o.s)*.7);}
+ }
+ // Orange landing marker appears while another guest's dish is overhead.
+ if(game.mode!=="menu"&&game.mode!=="intro"){
+  for(let o of dropPorts){
+   if(!enabledDrop(o)||o.startTime===null||o.ended)continue;
+   let q=dropPose(o);if(!q||q.s<viewS-13||q.s>viewS+65)continue;
+   if(q.phase!=="float"){
+    let landing=path(o.s+.36,o.lane,.03),pulse=.045+.024*Math.sin(game.t*13);
+    drawOval(path(o.s+.36,o.lane,.021),.86,.74,[.35,.56,.54],1);
+    waterRing(landing,1.20,pulse,[1,.53,.13]);
+    waterRing(landing,.91,.03,[1,.79,.28]);
+    // An amber indicator lights up at the entrance during a return.
+    ball(path(o.s+1.37,o.side*5.25,4.24),.2,C.yellow,[1,.72,1],10,6,3);
+   }else{
+    drawOval(path(q.s,q.x,.024),.85,.73,[.25,.57,.60],1);
+    if(q.age<1.0)waterRing(path(q.s,q.x,.033),.65+q.age*.75,.045,C.foam);
+    waterRing(path(q.s-.50,q.x,.029),.43,.028,C.foam);
+   }
+   plate(path(q.s,q.x,q.h),.88,o.c,q.rx,q.rz,q.ry);
+  }
+ }
+ // Waterwheel paddles visibly rotate above the descending channel.
+ if(viewS>160&&viewS<252){for(let s of [192,222]){let p=path(s,3.7,1.6);tube(add(p,[0,0,1.65]),add(p,[0,0,-1.65]),.21,C.steelDark,12);for(let j=0;j<8;j++){let a=t*1.5+j*TAU/8;let v=add(p,[Math.cos(a)*1.31,Math.sin(a)*1.31,0]);box(v,[1.05,.24,2.4],C.yellow,0,a);}cyl(p,.43,2.8,C.teal,18,Math.PI/2)}}
+ // Faucet and bubbly wash basin.
+ if(viewS>310){let p=add(sink,[0,2.2,-2.9]);cyl(p,.26,5.15,C.water,13,0,0,0,1);for(let i=0;i<16;i++){let a=i*2.4+t*.2,r=1.2+(i%4)*.85;let b=add(sink,[Math.cos(a)*r,-.29+.1*Math.sin(t*3+i),Math.sin(a)*r]);ball(b,.14+(i%3)*.07,C.foam,[1,.7,1],8,5);waterRing(add(b,[0,-.08,0]),.38,.04,C.foam)}}
+ if(game.mode==="intro"){
+  const q=introPose(game.introTime);
+  plate(q.pos,1.05,C.red,q.rx,q.rz,q.ry);
+  // A few rice grains cling to the used dish and fall away on immersion.
+  if(game.introTime<2.45){for(let j=0;j<5;j++){let a=j*2.4;let crumb=add(q.pos,rot([Math.cos(a)*.35,.075,Math.sin(a)*.34],q.rx,q.ry,q.rz));ball(crumb,.055,C.rice,[1.5,.65,.78],6,4)}}
+  if(game.introTime<2.19)drawIntroHand(game.introTime,q);
+  if(game.introTime>2.45){let rr=clamp((game.introTime-2.45)*.8+.25,.25,1.7);waterRing(path(q.s,0,.025),rr,.035,C.foam);waterRing(path(q.s-.6,0,.03),.4,.035,C.foam)}
+ }else{
+ let ps=game.mode==="menu"?0:game.s,px=game.mode==="menu"?0:game.x;
+ let playerP=path(ps,px,.16+game.hop+.028*Math.sin(t*4.2),game.branch);
+ if(game.mode==="menu"){playerP=path(3.2,.65,.24+.045*Math.sin(t*3.5));}
+ if(game.mode==="win")playerP=add(sink,[0,.15,-.2]);
+ if(game.mode==="lose"&&game.hp<=0){let p=playerP;for(let i=0;i<7;i++)ball(add(p,[Math.cos(i*TAU/7)*.77,.06,Math.sin(i*TAU/7)*.77]),.29,C.red,[1,.15,.72],6,3)}
+ else{if(game.inv<=0||Math.floor(game.inv*12)%2===0){let rz=clamp(-game.vx*.085,-.38,.38),rx=-game.hop*.14+.05*Math.sin(t*4);drawOval(add(playerP,[0,-game.hop-.12,0]),.93,.84,[.24,.56,.59],1);plate(playerP,1.05,C.red,rx,rz,angle(ps)+game.spin*.2)}}
+ if(game.mode!=="lose"){for(let j=1;j<6;j++){let p=path(ps-j*.45,px,.028,game.branch),r=.22+j*.095;waterRing(p,r,.025,C.foam)}}
+ }
+ for(let i=particles.length-1;i>=0;i--){let o=particles[i];if(game.mode!=="paused"){o.life-=dt;o.p=add(o.p,mul(o.v,dt));o.v[1]-=6*dt;}if(o.life<=0){particles.splice(i,1);continue}ball(o.p,o.r*Math.min(1,o.life*3),o.c,[1,1,1],6,4)}
+}
+function showSigns(show,vp){for(let [id,branch] of [["leftSign",false],["rightSign",true]]){let el=$(id);if(!show){el.style.display="none";continue}let p=project(path(153,0,3.15,branch),vp);if(p.w>0&&p.x>30&&p.x<innerWidth-30&&p.y>80&&p.y<innerHeight*.86){el.style.display="block";el.style.left=p.x+"px";el.style.top=p.y+"px"}else el.style.display="none"}}
+let last=performance.now(),ambient=0,viewEye=null,viewTarget=null;
+function frame(now){let dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;ambient+=dt;update(dt);
+let s=game.mode==="menu"?0:game.s;
+let isMenu=game.mode==="menu",mobile=innerWidth<730,camBack=mobile?9.7:8.1,camHigh=mobile?5.7:4.8;let pivot=path(s,game.x*.48,0,game.branch),back=path(s-camBack,game.x*.34,camHigh,game.branch),target=path(s+11.5,game.x*.2,.15,game.branch);
+// Hero view offsets the return channel to the right of the title panel.
+if(isMenu){back=path(-8,mobile?-.4:-6.2,mobile?7.9:7.1);target=path(14,mobile?0:-3.8,.3);viewEye=null;viewTarget=null}
+if(game.mode==="intro"){
+ let t=game.introTime,q=introPose(t);
+ let move=smooth(.1,1.65,t),dive=smooth(1.65,2.45,t),follow=smooth(2.48,INTRO_DURATION,t);
+ let closeEye=path(lerp(-12.4,-9.25,dive),lerp(lerp(-1.8,2.1,move),.85,dive),lerp(6.25,7.05,dive));
+ let closeTarget=add(q.pos,[0,.06,0]);let followEye=path(q.s-camBack,0,camHigh),followTarget=path(q.s+11.5,0,.15);
+ back=closeEye.map((v,i)=>lerp(v,followEye[i],follow));target=closeTarget.map((v,i)=>lerp(v,followTarget[i],follow));
+}
+if(game.mode==="win"){back=add(sink,[9,8,13]);target=add(sink,[0,-.3,0])}
+if(!viewEye||Math.hypot(...sub(viewEye,back))>35){viewEye=back;viewTarget=target}else if(game.mode!=="paused"){let f=1-Math.exp(-dt*8);viewEye=viewEye.map((x,i)=>lerp(x,back[i],f));viewTarget=viewTarget.map((x,i)=>lerp(x,target[i],f))}
+let eye=add(viewEye,[game.shake*Math.sin(ambient*55)*.75,game.shake*Math.cos(ambient*39)*.45,0]);
+let ratio=Math.min(devicePixelRatio||1,1.5);let w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
+let vp=matMul(perspective((mobile?66:58)*Math.PI/180,w/Math.max(h,1),.15,130),viewMat(eye,viewTarget));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(loc.vp,false,vp);gl.uniform3fv(loc.eye,eye);gl.uniform1f(loc.time,game.mode==="paused"?game.t:ambient);for(let ch of staticChunks)if(ch.id==="long"||(ch.id*20+20>s-camBack-22&&ch.id*20<s+110))renderBuffer(ch.buf,ch.count);drawDynamic(ambient,dt,s);gl.bindBuffer(gl.ARRAY_BUFFER,dynamicBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);renderBuffer(dynamicBuffer,data.length/10);showSigns(game.mode==="play"&&!game.fork&&s>116&&s<146,vp);requestAnimationFrame(frame)}
+menu();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
