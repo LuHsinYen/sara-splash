@@ -10,11 +10,16 @@
 #topbar{position:absolute;inset:24px 28px auto 28px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}.brand{display:flex;gap:10px;align-items:center;color:white;text-shadow:0 2px 8px #123b4680;letter-spacing:.03em;font-weight:900;font-size:19px}.brand small{font-size:10px;display:block;letter-spacing:.17em;font-weight:900}.logo-plate{width:42px;height:30px;border:4px solid #f36b54;background:#fff3d3;border-radius:50%;box-shadow:0 4px 0 #b64137, inset 0 0 0 3px #ffb09b;transform:rotate(-13deg)}.top-actions{display:flex;gap:9px;pointer-events:auto}.icon-btn{border:1px solid #ffffff8a;border-bottom:3px solid #ffffff57;width:46px;height:46px;border-radius:14px;background:#163b46ba;color:#fff;display:grid;place-items:center;backdrop-filter:blur(10px);font-size:21px}.icon-btn:disabled{opacity:.4;cursor:default}.icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #hud{position:absolute;inset:81px 28px auto;display:none;align-items:center;justify-content:space-between;gap:15px;pointer-events:none}.hud-box{background:#fff7e8ed;border:1px solid #fff8dd;border-bottom:4px solid #d5cbb2;border-radius:17px;padding:12px 15px;box-shadow:0 5px 18px #0c4d4c20;min-width:122px}.hud-label{font-size:11px;letter-spacing:.12em;color:#56757a;font-weight:900}.hearts{display:flex;gap:5px;margin-top:3px}.health{width:24px;height:19px;border-radius:50%;border:3px solid #f06850;background:#fff4dc;box-shadow:0 2px 0 #ad483c,inset 0 0 0 2px #ffb7a6;transform:rotate(-9deg)}.health.off{border-color:#adb9b5;background:#d0d9d3;box-shadow:0 2px 0 #9faeaa,inset 0 0 0 2px #c2cdc8}.center-hud{width:min(43vw,470px);background:#173e46d9;color:white;border:1px solid #f8fff349;border-radius:18px;padding:10px 16px;backdrop-filter:blur(8px);box-shadow:0 4px 18px #092c3338}.stage-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:15px}.stage-num{font-size:11px;letter-spacing:.12em;color:#89e0d6}.progress{height:8px;border-radius:8px;background:#ffffff36;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#6ad2c8,#f9d26c);border-radius:8px;width:0%;transition:width .1s}.markers{display:flex;justify-content:space-between;gap:5px;margin-top:8px}.markers i{background:#ffffff3a;width:100%;height:4px;border-radius:4px}.markers i.active{background:#ffe19b}.markers i.done{background:#79e4ce}.time{font-size:21px;color:#22424a;font-weight:900;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}.timer-sub{font-size:10px;color:#6d8585;margin-top:2px}
 #banner{position:absolute;top:180px;left:50%;transform:translate(-50%,-10px);opacity:0;transition:.25s ease;pointer-events:none;text-align:center;max-width:90vw;background:#fff6e1ed;color:#22444c;padding:11px 22px;border-radius:50px;box-shadow:0 4px 0 #9dafa2,0 5px 22px #254c4833;font-size:15px;font-weight:900;white-space:nowrap}#banner.visible{opacity:1;transform:translate(-50%,0)}#banner.warn{background:#ffe1ac;color:#934021}#banner.good{background:#d6fff5;color:#146e6b}
-#routeSigns{position:absolute;inset:0;pointer-events:none}.sign{display:none;position:absolute;transform:translate(-50%,-100%);border:3px solid white;color:white;border-radius:10px;padding:8px 15px;box-shadow:0 4px 0 #2449479a,0 6px 12px #153c3c40;text-align:center;white-space:nowrap;font-weight:900;font-size:13px}.sign b{display:block;font-size:24px;line-height:1}.sign.correct{background:#2d9d8c}.sign.wrong{background:#e56e4f}
+#routeSigns{position:absolute;top:157px;left:50%;transform:translateX(-50%);display:none;gap:8px;pointer-events:none;width:min(430px,94vw);align-items:stretch;justify-content:center}
+#routeSigns.active{display:flex}
+.sign{display:flex;align-items:center;gap:8px;flex:1;max-width:204px;min-width:0;padding:7px 10px;border:2px solid #ffffff8a;border-radius:12px;background:#173e46e8;color:white;box-shadow:0 3px 0 #2449479a;transition:border-color .12s,box-shadow .12s;font-weight:900}
+.sign b{font-size:24px;line-height:1;flex:none}.sign span{display:block;min-width:0;font-size:14px;line-height:1.1;white-space:nowrap}.sign small{display:block;font-size:11px;line-height:1.2;opacity:.9;margin-top:3px;font-weight:700;white-space:nowrap}
+.sign.selected{border-color:#fff6b8;box-shadow:0 0 0 1px #ffffffce,0 3px 0 #2449479a}
+#game:has(#routeSigns.active) #banner{top:224px}
 #tutorial{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:none;align-items:center;justify-content:center;gap:14px;color:#fff;font-size:13px;text-shadow:0 2px 8px #21464a;background:#173e46b8;border:1px solid #ffffff48;padding:10px 17px;border-radius:15px;backdrop-filter:blur(8px);white-space:nowrap}.key{display:inline-flex;min-width:25px;height:25px;align-items:center;justify-content:center;border-radius:6px;padding:0 6px;color:#1c454d;background:#fff8e9;border-bottom:3px solid #b2c4c3;box-shadow:0 2px 4px #15393932;font-size:12px;font-weight:900}.controls{display:none;position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));justify-content:space-between;align-items:flex-end;pointer-events:none}.direction-pad{display:block;width:clamp(126px,39vw,166px);height:auto;aspect-ratio:1;pointer-events:auto;touch-action:none;flex:none;cursor:pointer}.lift-control{width:clamp(77px,21vw,98px);height:auto;aspect-ratio:1;display:block;margin:0 4px 7px 0;padding:0;background:none;border:0;border-radius:50%;flex:none;pointer-events:auto;touch-action:none;appearance:none;-webkit-appearance:none}.lift-control:active{transform:none}.lift-control canvas{display:block;width:100%;height:100%;pointer-events:none}@media(max-height:500px) and (orientation:landscape){.direction-pad{width:116px}.lift-control{width:76px}.controls{bottom:max(7px,env(safe-area-inset-bottom))}}
 #overlay{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(20px,5vw,84px);pointer-events:none;background:linear-gradient(90deg,#15474792 0%,#15474746 43%,transparent 72%)}#overlay.hidden{display:none}#panel{position:relative;pointer-events:auto;width:min(440px,100%);max-height:calc(100dvh - 96px);overflow:auto;background:#fff8e9;border:2px solid #fffdf7;border-radius:29px;box-shadow:0 9px 0 #b7c2af,0 24px 60px #143f3e68;padding:clamp(23px,3.5vw,38px);color:#21484e}.menu-tag{display:inline-flex;align-items:center;gap:7px;background:#d3f0e8;color:#287b75;padding:7px 10px;border-radius:30px;font-size:12px;letter-spacing:.09em;font-weight:900}.menu-tag .dot{width:8px;height:8px;background:#2da18e;border-radius:50%}h1{font-size:clamp(44px,5.5vw,74px);line-height:1.02;letter-spacing:-.07em;margin:20px 0 3px;font-weight:1000;color:#196d76;text-shadow:2px 3px 0 #bbe4d9}.en-title{font-size:clamp(24px,3.2vw,40px);line-height:1;letter-spacing:.025em;font-weight:1000;color:#f06a50;text-shadow:1px 2px 0 #f6c5a8}.intro{font-size:15px;line-height:1.7;margin:19px 0 20px;color:#4f6b69;font-weight:650}.control-list{border-top:1px dashed #c5cabe;border-bottom:1px dashed #c5cabe;padding:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:11px 8px;font-size:13px;color:#405b5d}.control-list span{display:flex;align-items:center;gap:4px}.control-list b{font-size:12px;font-weight:750}.primary{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;background:#f36c51;color:#fff;border:0;border-bottom:5px solid #bc4636;border-radius:14px;padding:15px 18px;margin-top:22px;font-size:19px;font-weight:900;box-shadow:0 5px 10px #e676452b}.secondary{background:#d8eee8;color:#275d60;border:0;border-bottom:3px solid #b4d3cb;border-radius:12px;padding:12px 15px;margin-top:10px;width:100%;font-size:15px;font-weight:900}.best{font-size:12px;text-align:center;color:#77918b;margin-top:12px}.menu-foot{font-size:11px;color:#77928b;margin-top:13px;text-align:center}.result-icon{font-size:41px;line-height:1}.result-title{font-size:41px;letter-spacing:-.045em;font-weight:1000;margin:13px 0 5px;color:#216e72}.results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.result-tile{padding:14px 12px;background:#e3f0e8;border-radius:12px}.result-tile strong{font-size:23px;display:block;color:#24656b;margin-top:2px;font-variant-numeric:tabular-nums}.result-tile span{font-size:12px;color:#647f77}.result-copy{font-size:15px;line-height:1.6;color:#56716c}.flash{position:absolute;inset:0;background:#ea493999;opacity:0;transition:opacity .3s;pointer-events:none}.flash.on{opacity:.65;transition:none}.drift-hint{position:absolute;right:28px;bottom:25px;background:#fff5dfd9;border-radius:12px;padding:9px 14px;font-size:12px;color:#385f5f;pointer-events:none;display:none}
 #no3d{display:none;position:absolute;inset:0;background:#e1eee7;padding:30px;align-items:center;justify-content:center;text-align:center;z-index:30}
-@media(max-width:730px){#topbar{inset:12px 14px auto}.brand{font-size:16px}.brand small{font-size:9px}.logo-plate{width:33px;height:23px}.icon-btn{width:39px;height:39px;border-radius:11px}#hud{inset:63px 12px auto;gap:6px;align-items:stretch}.hud-box{padding:9px;min-width:68px;border-radius:12px}.hud-label{font-size:9px;letter-spacing:0}.health{width:17px;height:13px;border-width:2px}.hearts{gap:3px;margin-top:8px}.time{font-size:16px}.timer-sub{font-size:8px}.center-hud{flex:1;min-width:0;width:auto;padding:8px 10px;border-radius:12px}.stage-row{font-size:11px;margin-bottom:5px}.stage-num{font-size:9px}.markers{margin-top:5px}#banner{top:135px;font-size:12px;white-space:normal;padding:9px 13px}#overlay{align-items:end;padding:16px;background:linear-gradient(0deg,#17474b9b,transparent 92%)}#panel{max-width:460px;margin:0 auto;max-height:calc(100dvh - 80px);padding:23px;border-radius:23px}h1{font-size:46px;margin-top:12px}.en-title{font-size:27px}.intro{margin:13px 0;font-size:13px}.control-list{font-size:12px}.control-list b{font-size:11px}.primary{margin-top:16px;padding:12px}.menu-foot{display:none}#tutorial{display:none!important}.controls.play{display:flex}.drift-hint{display:none!important}.sign{font-size:10px;padding:5px 10px}.sign b{font-size:17px}}
+@media(max-width:730px){#topbar{inset:12px 14px auto}.brand{font-size:16px}.brand small{font-size:9px}.logo-plate{width:33px;height:23px}.icon-btn{width:39px;height:39px;border-radius:11px}#hud{inset:63px 12px auto;gap:6px;align-items:stretch}.hud-box{padding:9px;min-width:68px;border-radius:12px}.hud-label{font-size:9px;letter-spacing:0}.health{width:17px;height:13px;border-width:2px}.hearts{gap:3px;margin-top:8px}.time{font-size:16px}.timer-sub{font-size:8px}.center-hud{flex:1;min-width:0;width:auto;padding:8px 10px;border-radius:12px}.stage-row{font-size:11px;margin-bottom:5px}.stage-num{font-size:9px}.markers{margin-top:5px}#banner{top:135px;font-size:12px;white-space:normal;padding:9px 13px}#overlay{align-items:end;padding:16px;background:linear-gradient(0deg,#17474b9b,transparent 92%)}#panel{max-width:460px;margin:0 auto;max-height:calc(100dvh - 80px);padding:23px;border-radius:23px}h1{font-size:46px;margin-top:12px}.en-title{font-size:27px}.intro{margin:13px 0;font-size:13px}.control-list{font-size:12px}.control-list b{font-size:11px}.primary{margin-top:16px;padding:12px}.menu-foot{display:none}#tutorial{display:none!important}.controls.play{display:flex}.drift-hint{display:none!important}}
 @media(pointer:coarse){#tutorial{display:none!important}.controls.play{display:flex}}
 @media(max-height:530px) and (min-width:731px){#panel{padding:20px;width:380px;max-height:calc(100dvh - 30px)}#overlay{padding:15px 26px}h1{font-size:45px;margin-top:10px}.en-title{font-size:25px}.intro{margin:10px 0}.primary{margin-top:12px;padding:10px}.menu-foot{display:none}}
 .difficulty{margin:15px 0 13px}.difficulty>label{display:block;font-weight:900;font-size:13px;color:#56757a;margin-bottom:7px;letter-spacing:.05em}.difficulty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.difficulty-btn{position:relative;display:block;padding:10px 4px 9px;border:2px solid #d5ded0;border-bottom:4px solid #c5d2c8;border-radius:12px;background:#f0f1e2;text-align:center;font-size:15px;font-weight:900;white-space:nowrap}.difficulty-btn small{display:block;font-size:10px;line-height:1.2;letter-spacing:0;font-weight:750;color:#698380;margin-top:4px}.difficulty-btn[aria-pressed="true"]{border-color:#238c84;border-bottom-color:#17665f;background:#d2f0e5;color:#176c66;box-shadow:0 1px 5px #226c6225}.difficulty-btn[aria-pressed="true"] small{color:#287b75}.difficulty-btn[data-diff="hard"][aria-pressed="true"]{color:#ae432e;border-color:#f0795a;border-bottom-color:#c75138;background:#ffdfc8}.difficulty-btn[data-diff="hard"][aria-pressed="true"] small{color:#aa5b45}.difficulty-desc{font-size:12px;line-height:1.45;color:#56736e;min-height:18px;margin-top:7px}.intro-cinema{position:absolute;inset:0;pointer-events:none;display:none}.intro-cinema.active{display:block}.cinema-top{position:absolute;top:0;left:0;right:0;height:clamp(12px,5vh,54px);background:#152d32e8}.cinema-bottom{position:absolute;bottom:0;left:0;right:0;height:clamp(62px,12vh,114px);background:linear-gradient(0deg,#162d33f5,#162d33c0 70%,#162d3300);display:flex;align-items:end;justify-content:space-between;gap:15px;padding:16px 24px;color:#fff}.cinema-caption{display:flex;gap:9px;align-items:center;font-size:15px;font-weight:850;text-shadow:0 2px 8px #123c40}.cinema-caption:before{content:"";width:8px;height:8px;border-radius:50%;background:#83d6c8;box-shadow:0 0 0 4px #83d6c84d}.skip{pointer-events:auto;color:#fff;background:#ffffff20;border:1px solid #ffffff7d;border-bottom:3px solid #ffffff48;border-radius:11px;padding:10px 15px;font-size:13px;font-weight:850}.skip:hover{background:#ffffff40}.skip small{font-size:10px;opacity:.65;margin-left:6px}.health{flex-shrink:0}#healthLabel{white-space:nowrap}.difficulty-brief{color:#287c74;font-weight:850}.intro{margin-bottom:12px}.control-list{padding:10px 0;gap:8px 7px}.menu-foot{margin-top:8px}#panel:has(.difficulty){padding-top:clamp(23px,3vw,32px);padding-bottom:clamp(20px,3vw,31px)}#panel:has(.difficulty) h1{margin-top:14px}.best{min-height:16px}#panel:has(.difficulty) .primary{margin-top:14px}
@@ -24,14 +29,16 @@
 /* Keep long presses inside the game from invoking browser text selection or callouts. */
 #game,#game *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #touchControls,#touchControls *{touch-action:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent}
+@media(max-width:730px){#routeSigns{top:127px;width:min(360px,94vw);gap:5px}.sign{padding:6px 7px;gap:5px;border-radius:9px}.sign b{font-size:18px}.sign span{font-size:12px}.sign small{font-size:10px}#game:has(#routeSigns.active) #banner{top:182px}.stage-row>div{min-width:0;white-space:nowrap}.stage-num{letter-spacing:0}}
+@media(max-height:500px) and (min-width:731px){#routeSigns{top:153px}.sign{padding:5px 7px}#game:has(#routeSigns.active) #banner{top:209px}}
 </style>
 </head>
 <body>
 <main id="game" aria-label="藏壽的浮力盤 3D 遊戲">
 <canvas id="world"></canvas><div id="vignette"></div><div class="flash" id="flash"></div>
 <div id="topbar"><div class="brand"><div class="logo-plate"></div><div>藏壽的浮力盤<small>SARA SPLASH</small></div></div><div class="top-actions"><button class="icon-btn" id="sound" aria-label="音效開關" title="音效開關"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path id="soundwave" d="M16 8q5 4 0 8M19 5q8 7 0 14"/></svg></button><button class="icon-btn" id="pause" aria-label="暫停" title="暫停 (P)" disabled><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></div></div>
-<div id="hud"><div class="hud-box"><div class="hud-label" id="healthLabel">盤子耐久</div><div class="hearts" id="hearts"><i class="health"></i><i class="health"></i><i class="health"></i></div></div><div class="center-hud"><div class="stage-row"><div><span class="stage-num" id="stageNum">01 / 06</span>　<span id="stageTitle">回收入口</span></div><b id="percent">0%</b></div><div class="progress"><div id="bar"></div></div><div class="markers" id="markers"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="hud-box"><div class="hud-label">漂流時間</div><div class="time" id="timer">00:00</div><div class="timer-sub" id="speed">水流 9 m/s</div></div></div>
-<div id="banner" role="status"></div><div id="routeSigns"><div class="sign correct" id="leftSign"><b>←</b>洗碗槽</div><div class="sign wrong" id="rightSign"><b>→</b>廚餘槽</div></div>
+<div id="hud"><div class="hud-box"><div class="hud-label" id="healthLabel">盤子耐久</div><div class="hearts" id="hearts"><i class="health"></i><i class="health"></i><i class="health"></i></div></div><div class="center-hud"><div class="stage-row"><div><span class="stage-num" id="stageNum">01 / 10</span>　<span id="stageTitle">回收入口</span></div><b id="percent">0%</b></div><div class="progress"><div id="bar"></div></div><div class="markers" id="markers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="hud-box"><div class="hud-label">漂流時間</div><div class="time" id="timer">00:00</div><div class="timer-sub" id="speed">水流 9 m/s</div></div></div>
+<div id="banner" role="status"></div><div id="routeSigns" aria-label="分流選擇"><div class="sign" id="leftSign"><b>←</b><div><span></span><small></small></div></div><div class="sign" id="rightSign"><b>→</b><div><span></span><small></small></div></div></div>
 <div id="tutorial"><span><kbd class="key">A</kbd> <kbd class="key">D</kbd> 轉向</span><span><kbd class="key">W</kbd> 加速　<kbd class="key">S</kbd> 減速</span><span><kbd class="key">SPACE</kbd> 抬起盤緣</span><span><kbd class="key">P</kbd> 暫停</span></div>
 <div class="controls" id="touchControls" role="group" aria-label="手機遊戲控制">
 <canvas id="directionPad" class="direction-pad" width="384" height="384" role="img" aria-label="圓形方向控制盤：上方加速、下方減速、左方左移、右方右移，可斜向滑動"></canvas>
@@ -64,8 +71,14 @@ function matMul(a,b){let r=new Float32Array(16);for(let c=0;c<4;c++)for(let row=
 function perspective(fov,aspect,near,far){let f=1/Math.tan(fov/2);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0])}
 function viewMat(eye,target){let z=norm(sub(eye,target)),x=norm(cross([0,1,0],z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1])}
 function project(p,m){let a=m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],b=m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];return {x:(a/w*.5+.5)*innerWidth,y:(.5-b/w*.5)*innerHeight,w}}
-let data=[],staticData;
-function tri(a,b,c,col,mat=0,n){n=n||norm(cross(sub(b,a),sub(c,a)));for(let p of [a,b,c])data.push(...p,...n,...col,mat)}
+let data=[],buildingStatic=true;const staticBuckets=new Map();
+function tri(a,b,c,col,mat=0,n){
+ n=n||norm(cross(sub(b,a),sub(c,a)));let dest=data;
+ if(buildingStatic){let z1=-a[2],z2=-b[2],z3=-c[2],id=Math.max(z1,z2,z3)-Math.min(z1,z2,z3)>45?"long":Math.floor((z1+z2+z3)/60);
+  dest=staticBuckets.get(id);if(!dest){dest=[];staticBuckets.set(id,dest)}
+ }
+ for(let p of [a,b,c])dest.push(...p,...n,...col,mat);
+}
 function quad(a,b,c,d,col,mat=0,n){tri(a,b,c,col,mat,n);tri(a,c,d,col,mat,n)}
 const rot=(p,rx=0,ry=0,rz=0)=>{let [x,y,z]=p;let A=Math.cos(rx),B=Math.sin(rx);[y,z]=[y*A-z*B,y*B+z*A];A=Math.cos(ry);B=Math.sin(ry);[x,z]=[x*A+z*B,-x*B+z*A];A=Math.cos(rz);B=Math.sin(rz);[x,y]=[x*A-y*B,x*B+y*A];return [x,y,z]};
 function box(pos,size,col,mat=0,rz=0,ry=0,rx=0){let [x,y,z]=size.map(x=>x/2),v=[[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]].map(p=>add(pos,rot(p,rx,ry,rz)));for(let f of [[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]])quad(...f.map(i=>v[i]),col,mat)}
@@ -76,48 +89,161 @@ function ring(pos,profile,col,rx=0,rz=0,ry=0,segments=36){const p=(q,i)=>add(pos
 function plate(pos,r=1,col=C.red,rx=0,rz=0,ry=0,segments=32){let rr=arr=>arr.map(([x,y])=>[x*r,y*r]);ring(pos,rr([[.0,-.16],[.43,-.16],[.46,-.10],[.72,-.08],[.91,.01],[1,.10],[.98,.17],[.89,.19],[.76,.10],[.62,.035],[0,.035]]),col,rx,rz,ry,segments);ring(pos,rr([[0,.043],[.61,.043],[.74,.105],[.86,.17]]),C.white,rx,rz,ry,segments);ring(pos,rr([[.68,.08],[.70,.09],[.72,.092]]),color(col,.95),rx,rz,ry,segments);ring(pos,rr([[.87,.174],[.90,.185],[.94,.174]]),C.pink,rx,rz,ry,segments)}
 function sushi(pos,kind=0,sz=1,ry=0){let p=(x,y,z)=>add(pos,rot([x*sz,y*sz,z*sz],0,ry,0));if(kind===2){cyl(p(0,.34,0),.54*sz,.68*sz,C.nori,18,0,ry,0);cyl(p(0,.7,0),.49*sz,.075*sz,C.rice,18);ball(p(.02,.75,.04),.24*sz,C.salmon,[1,.4,1]);ball(p(-.24,.75,.13),.14*sz,C.teal,[1,.45,1]);return}ball(p(0,.25,0),.76*sz,C.rice,[1,.47,.68],14,7);let top=kind===1?C.egg:kind===3?C.shrimp:C.salmon;box(p(0,.54,0),[1.48*sz,.27*sz,.88*sz],top,0,0,ry);ball(p(0,.65,0),.72*sz,top,[1,.18,.59],12,6);if(kind===1){box(p(0,.52,0),[.25*sz,.36*sz,.96*sz],C.nori,0,0,ry)}else{for(let i=-1;i<=1;i++){let a=p(i*.43-.14,.70,-.36),b=p(i*.43+.15,.70,.36);tube(a,b,.031*sz,C.white,6)}if(kind===3)box(p(.88,.54,0),[.4*sz,.19*sz,.55*sz],C.red,0,.25,ry)}}
 let seed=16947;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
-const FINISH=382, FLOOR=-3.5;
-const stages=[{s:0,name:"回收入口",tip:"水流會帶你前進，試試左右移動！"},{s:47,name:"壽司暴雨",tip:"留意水面的影子，壽司會從上方落下！"},{s:114,name:"分岔水道",tip:"看到綠色指示牌，記得靠左！"},{s:184,name:"急降螺旋",tip:"彎道水流較急，適時減速！"},{s:247,name:"機械分流區",tip:"避開擺動擋板、掌握空隙再通過！"},{s:314,name:"最後匯流",tip:"其他盤子也來了！順利進入洗碗槽！"}];
-function baseX(s){return 5*Math.sin(s*.040)+2*Math.sin(s*.093)+ (s>180&&s<248?4.5*Math.sin((s-180)/68*TAU)*Math.sin((s-180)/68*Math.PI):0)}
-function waterY(s){return 9.8-.009*s-1.8*smooth(10,28,s)-1.35*smooth(186,207,s)-1.15*smooth(224,241,s)-1.35*smooth(357,378,s)}
-function shift(s,branch=false){return branch?lerp(1.8,12.5,smooth(146,176,s)):-2.45*smooth(145,156,s)*(1-smooth(178,197,s))}
-function path(s,off=0,rise=0,branch=false){let f=x=>baseX(x)+shift(x,branch);let dx=(f(s+.02)-f(s-.02))/.04;let k=1/Math.hypot(1,dx);return [f(s)+off*k,waterY(s)+rise-(branch?1.9*smooth(158,178,s):0),-s+off*dx*k]}
-function width(s){return 2.65+1.45*smooth(133,144,s)*(1-smooth(145,155,s))+.45*smooth(320,337,s)}
-function angle(s){let a=path(s-1),b=path(s+1);return Math.atan2(-(b[0]-a[0]),2)}
-function channel(from,to,branch=false){for(let s=from;s<to;s+=1){let n=Math.min(to,s+1),w1=branch?2.0:width(s),w2=branch?2.0:width(n);const p=(s,o,h)=>path(s,o,h,branch);quad(p(s,-w1,0),p(s,w1,0),p(n,w2,0),p(n,-w2,0),C.water,1);quad(p(s,-w1,-.35),p(n,-w2,-.35),p(n,w2,-.35),p(s,w1,-.35),C.steel);for(let side of [-1,1]){
-// Open stainless-steel flume, tall rails, rolled upper rim and foam line.
-let a=side*w1,b=side*w2;quad(p(s,a,-.48),p(n,b,-.48),p(n,b,.49),p(s,a,.49),C.inner);quad(p(s,a+side*.22,-.53),p(s,a+side*.22,.49),p(n,b+side*.22,.49),p(n,b+side*.22,-.53),C.steel);quad(p(s,a,.49),p(n,b,.49),p(n,b+side*.34,.49),p(s,a+side*.34,.49),C.rim);quad(p(s,a-side*.055,.013),p(s,a-side*.15,.013),p(n,b-side*.15,.013),p(n,b-side*.055,.013),C.foam,1);
-if(s%5===0){let pp=p(s,a+side*.30,.28);box(pp,[.25,.25,.17],C.steelDark,0,0,angle(s));}
-}}
+// Extended ten-zone course, with four independent physical junctions.
+const FINISH=790, FLOOR=-3.5, MOUTH=2.20;
+const stages=[
+ {s:0,name:"回收入口",tip:"水流會帶你前進，試試左右移動！"},
+ {s:47,name:"壽司暴雨",tip:"留意水面的影子，壽司會從上方落下！"},
+ {s:110,name:"流速分岔",tip:"選緩流或急流，兩條路都能通過。"},
+ {s:196,name:"急降彎道",tip:"水道開始下降，小心彎道和壽司！"},
+ {s:270,name:"清洗分岔",tip:"清洗水道可以恢復一格耐久。"},
+ {s:356,name:"客人回收區",tip:"注意其他客人突然投入的盤子！"},
+ {s:446,name:"寬窄分岔",tip:"窄道快、寬道穩，你想走哪條？"},
+ {s:532,name:"機械閘門區",tip:"避開擺動擋板，掌握空隙再通過！"},
+ {s:620,name:"廚餘分流",tip:"最後的分流：看清楚洗碗槽方向！"},
+ {s:704,name:"最後匯流",tip:"就快抵達洗碗槽，避開其他盤子！"}
+];
+const FORKS=[
+ {id:"current",at:140,end:196,name:"流速分岔",left:{label:"緩流",hint:"流速 −25%",kind:"slow",speed:.75,laneWidth:2.60,color:C.teal,sign:"#287e83",spread:7.0},right:{label:"急流",hint:"流速 +40%",kind:"fast",speed:1.40,laneWidth:2.28,color:C.yellow,sign:"#a76b22",spread:7.0}},
+ {id:"rinse",at:300,end:356,name:"清洗分岔",left:{label:"清洗水道",hint:"恢復 1 格耐久",kind:"heal",speed:.79,laneWidth:2.70,color:[.36,.77,.64],sign:"#25876e",spread:7.0},right:{label:"直行水道",hint:"正常流速",kind:"direct",speed:1,laneWidth:2.42,color:C.teal,sign:"#395f79",spread:7.0}},
+ {id:"width",at:476,end:532,name:"寬窄分岔",left:{label:"窄道捷徑",hint:"較窄・流速 +25%",kind:"narrow",speed:1.25,laneWidth:1.82,color:C.yellow,sign:"#a76b22",spread:7.2},right:{label:"寬水道",hint:"寬敞・流速 −12%",kind:"wide",speed:.88,laneWidth:3.35,color:C.teal,sign:"#287e83",spread:7.3}},
+ {id:"waste",at:650,end:704,name:"廚餘分流",terminal:true,left:{label:"洗碗槽",hint:"繼續回收",kind:"wash",speed:1,laneWidth:2.65,color:C.teal,sign:"#298b80",spread:6.8},right:{label:"廚餘槽",hint:"錯誤水道",kind:"waste",speed:1.08,laneWidth:2.15,color:C.red,sign:"#bf503d",spread:10.0}}
+];
+for(const f of FORKS)for(const [side,route] of [[-1,f.left],[1,f.right]])Object.assign(route,{fork:f,side,id:f.id+(side<0?"-L":"-R")});
+const forkAt=s=>FORKS.find(f=>s>=f.at&&s<f.end)||null;
+const forkNear=(s,margin=0)=>FORKS.some(f=>s>=f.at-margin&&s<=f.end+margin);
+function baseX(s){let b=5*Math.sin(s*.040)+2*Math.sin(s*.093);for(const [a,z,m] of [[196,270,4.5],[356,440,4.6],[535,612,5]])if(s>a&&s<z){let t=(s-a)/(z-a);b+=m*Math.sin(t*TAU)*Math.sin(t*Math.PI)}return b}
+function waterY(s){return 9.8-.004*s-1.8*smooth(10,28,s)-1.1*smooth(205,223,s)-.8*smooth(246,262,s)-.7*smooth(385,410,s)-.7*smooth(580,601,s)-.95*smooth(756,779,s)}
+function routeOffset(s,route){
+ if(!route)return 0;
+ const f=route.fork,spread=lerp(MOUTH,route.spread,smooth(f.at,f.at+18,s));
+ if(route.kind==="waste")return route.side*spread;
+ const target=f.terminal?0:MOUTH;
+ return route.side*lerp(spread,target,smooth(f.end-19,f.end,s));
 }
-// branching channel: drain splits off, drops into a separate refuse basin.
-channel(-16,FINISH+1);channel(148,182,true);
-function columnAt(s){let p=path(s,0,-.62),h=p[1]-FLOOR;for(let o of [-1.85,1.85]){let v=path(s,o,-.62);box([v[0],FLOOR+h/2,v[2]],[.37,h,.38],C.steel);box([v[0],FLOOR+.12,v[2]],[1.05,.23,1.05],C.steelDark)}box(path(s,0,-.57),[6.0,.35,.65],C.steelDark,0,0,angle(s))}
-for(let s=-12;s<FINISH;s+=10)columnAt(s);
-box([0,FLOOR-.17,-185],[130,.3,440],C.floor,0);
-for(let s=-28;s<410;s+=4){box([0,FLOOR+.006,-s],[128,.012,.035],C.floorLine);if(s%8===0)for(let x=-60;x<=60;x+=4)box([x,FLOOR+.005,-s-4],[.032,.011,8],C.floorLine)}
+function centerPoint(s,route=null){
+ const dx=(baseX(s+.02)-baseX(s-.02))/.04,k=1/Math.hypot(1,dx),o=routeOffset(s,route);
+ return [baseX(s)+o*k,-s+o*dx*k];
+}
+function routeElevation(s,route){
+ if(!route)return 0;
+ const f=route.fork;
+ if(route.kind==="waste")return -1.85*smooth(f.at+22,f.end,s);
+ if(route.kind==="fast")return -.35*Math.sin(Math.PI*clamp((s-f.at)/(f.end-f.at),0,1));
+ return 0;
+}
+function path(s,off=0,rise=0,route=null){
+ const c=centerPoint(s,route),a=centerPoint(s-.025,route),b=centerPoint(s+.025,route);
+ const dx=b[0]-a[0],dz=b[1]-a[1],k=1/(Math.hypot(dx,dz)||1);
+ return [c[0]-off*dz*k,waterY(s)+rise+routeElevation(s,route),c[1]+off*dx*k];
+}
+function width(s,route=null){
+ if(route){
+  const f=route.fork,w=lerp(MOUTH,route.laneWidth,smooth(f.at,f.at+13,s));
+  const target=f.terminal?route.laneWidth:MOUTH;
+  return route.kind==="waste"?w:lerp(w,target,smooth(f.end-15,f.end,s));
+ }
+ let w=2.65+.30*smooth(714,739,s);
+ for(const f of FORKS){
+  if(s<=f.at&&s>=f.at-15)w=lerp(w,MOUTH*2,smooth(f.at-15,f.at,s));
+  if(!f.terminal&&s>=f.end&&s<f.end+15)w=lerp(MOUTH*2,w,smooth(f.end,f.end+15,s));
+ }
+ return w;
+}
+function angle(s,route=null){let a=path(s-.5,0,0,route),b=path(s+.5,0,0,route);return Math.atan2(-(b[0]-a[0]),a[2]-b[2])}
+function channel(from,to,route=null){
+ const water=route?C.water.map((v,i)=>lerp(v,route.color[i],.18)):C.water;
+ for(let s=from;s<to;s+=1){let n=Math.min(to,s+1),w1=width(s,route),w2=width(n,route);
+ const p=(s,o,h)=>path(s,o,h,route);
+ quad(p(s,-w1,0),p(s,w1,0),p(n,w2,0),p(n,-w2,0),water,1);
+ quad(p(s,-w1,-.35),p(n,-w2,-.35),p(n,w2,-.35),p(s,w1,-.35),C.steel);
+ for(let side of [-1,1]){
+  let a=side*w1,b=side*w2;
+  // Stainless flume, visible rails; colored lane-edge stripes distinguish branches.
+  quad(p(s,a,-.48),p(n,b,-.48),p(n,b,.49),p(s,a,.49),C.inner);
+  quad(p(s,a+side*.22,-.53),p(s,a+side*.22,.49),p(n,b+side*.22,.49),p(n,b+side*.22,-.53),C.steel);
+  quad(p(s,a,.49),p(n,b,.49),p(n,b+side*.34,.49),p(s,a+side*.34,.49),C.rim);
+  quad(p(s,a-side*.055,.013),p(s,a-side*.15,.013),p(n,b-side*.15,.013),p(n,b-side*.055,.013),C.foam,1);
+  if(route)quad(p(s,a+side*.07,.501),p(n,b+side*.07,.501),p(n,b+side*.17,.501),p(s,a+side*.17,.501),route.color,3);
+  if(s%5===0){let pp=p(s,a+side*.30,.28);box(pp,[.25,.25,.17],C.steelDark,0,0,angle(s,route))}
+ }
+ }
+}
+// No central "correct" channel through a fork: each option is its own real flume.
+let trunkStart=-16;
+for(const f of FORKS){channel(trunkStart,f.at);channel(f.at,f.end,f.left);channel(f.at,f.end,f.right);trunkStart=f.end}
+channel(trunkStart,FINISH+1);
+function columnAt(s,route=null){
+ let p=path(s,0,-.62,route),h=p[1]-FLOOR,w=width(s,route);
+ for(let o of [-w*.67,w*.67]){let v=path(s,o,-.62,route);box([v[0],FLOOR+h/2,v[2]],[.37,h,.38],C.steel);box([v[0],FLOOR+.12,v[2]],[1.05,.23,1.05],C.steelDark)}
+ box(p,[w*2+.7,.35,.65],C.steelDark,0,0,angle(s,route));
+}
+for(let s=-12;s<FINISH;s+=12){let f=forkAt(s);if(f){columnAt(s,f.left);columnAt(s,f.right)}else columnAt(s)}
+const roomCenter=-FINISH/2,roomLength=FINISH+76;
+box([0,FLOOR-.17,roomCenter],[130,.3,roomLength],C.floor,0);
+for(let s=-28;s<FINISH+28;s+=4){box([0,FLOOR+.006,-s],[128,.012,.035],C.floorLine);if(s%8===0)for(let x=-60;x<=60;x+=4)box([x,FLOOR+.005,-s-4],[.032,.011,8],C.floorLine)}
 // Walls, large industrial windows, kitchen shelves, tiled counters.
 for(let side of [-1,1]){
-box([side*37,4,-185],[.7,15,440],[.86,.91,.86]);box([side*36.45,FLOOR+1.0,-185],[.4,2,440],[.35,.67,.64]);for(let s=0;s<410;s+=16){box([side*36.5,5,-s],[.45,12,.37],C.rim);box([side*36.25,7.6,-s-4],[.16,3.3,6.8],[.59,.79,.80],3);box([side*36.1,7.6,-s-4],[.15,3.4,.15],C.white);box([side*36.1,7.6,-s-4],[.15,.14,6.8],C.white);}
+ box([side*37,4,roomCenter],[.7,15,roomLength],[.86,.91,.86]);
+ box([side*36.45,FLOOR+1.0,roomCenter],[.4,2,roomLength],[.35,.67,.64]);
+ for(let s=0;s<FINISH+28;s+=16){
+  box([side*36.5,5,-s],[.45,12,.37],C.rim);box([side*36.25,7.6,-s-4],[.16,3.3,6.8],[.59,.79,.80],3);
+  box([side*36.1,7.6,-s-4],[.15,3.4,.15],C.white);box([side*36.1,7.6,-s-4],[.15,.14,6.8],C.white)
+ }
 }
 function stackPlates(pos,n,c){for(let i=0;i<n;i++)plate([pos[0],pos[1]+i*.22,pos[2]],.9,c,0,0,0,12)}
 function counter(s,side){let p=path(s,side*10,0),x=p[0],z=p[2],y=FLOOR+2.1;box([x,y-1.0,z],[5.3,2,8.6],C.teal);box([x,y+.07,z],[5.7,.24,9.0],C.woodLight);for(let j=-3;j<=3;j+=3)box([x-side*2.66,y-.85,z+j],[.14,1.4,2.65],C.rim);let top=y+.20;for(let i=0;i<3;i++)stackPlates([x+(i-1)*1.4,top,z-2.5],2+i,[C.red,C.white,C.yellow][i]);box([x,top+.15,z+1.1],[2.8,.25,2],C.wood);sushi([x-.6,top+.27,z+.6],0,.8);sushi([x+.7,top+.27,z+1.5],1,.8)}
 function pipes(s,side){let p=path(s,side*8,0),x=p[0],z=p[2];let h=waterY(s)+2.5;let col=(Math.floor(s/18)%2===0)?C.red:C.yellow;tube([x,FLOOR,z],[x,h,z],.50,col,14);tube([x,h,z],[x+side*5,h,z],.5,col,14);ball([x,h,z],.51,col,[1,1,1],12,7);for(let j=FLOOR+1;j<h;j+=3)cyl([x,j,z],.62,.19,C.steel,14);cyl([x,FLOOR+.15,z],.82,.29,C.steelDark,16);box([x+side*4.4,h-1,z],[2.6,2.0,1.8],C.rim);box([x+side*4.37,h-1,z+1],[.8,.5,.12],C.teal);for(let k=0;k<3;k++)ball([x+side*4.8+k*.27,h-1.55,z+1.05],.1,k===0?C.red:C.yellow,[1,1,.6])}
-for(let s=-1;s<390;s+=18){let side=(Math.floor(s/18)%2)?1:-1;pipes(s,side);counter(s+5,-side);}
+for(let s=-1;s<FINISH-7;s+=20){if(forkNear(s,10)||forkNear(s+5,10))continue;let side=(Math.floor(s/20)%2)?1:-1;pipes(s,side);counter(s+5,-side);}
 // Keep the camera corridor open above the player; decorative waterways sit much higher.
 function overhead(s){let p=path(s,0,8.0),y=p[1],z=p[2],x=p[0];box([x,y-.16,z],[24,.30,2.2],C.steel);box([x,y+.01,z],[24,.06,1.72],C.water,1);for(let j of [-1,1]){box([x,y+.20,z+j*.98],[24,.43,.18],C.rim);box([x,y+.44,z+j*.98],[24,.12,.29],C.teal);box([x+j*10,y-2.0,z],[.45,3.9,.46],C.steelDark);tube([x+j*10,y-.3,z],[x+j*10,FLOOR,z],.19,C.steel);}}
-for(let s of [13,127,216,344])overhead(s);
+for(let s of [13,111,217,263,389,438,555,610,739])overhead(s);
 // Small, raised discharge nozzles replace the bulky blocks that covered the view.
 function chute(s,xOff){let p=path(s,xOff,7.2);box(p,[1.46,.34,1.36],C.steelDark);box(add(p,[0,.22,.03]),[1.60,.12,1.48],C.red);for(let side of [-1,1])box(add(p,[side*.79,-.06,0]),[.12,.29,1.43],C.rim);tube(add(p,[0,.24,0]),add(p,[0,1.52,0]),.31,C.steel,14);box(add(p,[0,-.18,.02]),[1.28,.04,1.18],C.black)}
-for(let [s,x] of [[53,1.25],[64,-1.08],[77,.1],[100,-1.45]])chute(s,x);
-function arrow(s,off,direction,col){let p=path(s,off,.026),x=p[0],y=p[1],z=p[2],p2=(a,b)=>[x+a*direction,y,z+b];tri(p2(.7,0),p2(-.2,-.65),p2(-.2,.65),col,3);quad(p2(-.2,-.21),p2(-.85,-.21),p2(-.85,.21),p2(-.2,.21),col,3)}
-for(let s of [137,140,143]){arrow(s,-2,-1,C.teal);arrow(s,2,1,C.red)}
-// Physical fork post, green lane and coral waste lane.
-for(let branch of [false,true]){let s=153;const p=path(s,0,2.4,branch);for(let x of [-2.04,2.04])box(add(p,[x,-1.18,0]),[.19,2.43,.19],C.steelDark); box(add(p,[0,.22,0]),[4.5,.55,.29],branch?C.red:C.teal)}
-let bin=path(182,0,-.65,true);box(add(bin,[0,-.35,-2.1]),[6,.6,6.5],C.redDark);for(let side of [-1,1])box(add(bin,[side*2.98,.45,-2.1]),[.3,1.5,6.5],C.red);box(add(bin,[0,.43,-5.15]),[6,1.5,.3],C.red);box(add(bin,[0,-.14,-2.1]),[5.6,.05,6.1],C.wood);
-for(let j=0;j<6;j++)sushi(add(bin,[(rand()-.5)*4,.13,-2.1+(rand()-.5)*4]),j%4,.75,j);
+for(let [s,x] of [[53,1.25],[64,-1.08],[77,.1],[100,-1.45],[216,1.25],[251,-1.1],[380,.4],[410,-1.35],[564,1.3],[596,-1.45],[744,1.4],[768,-1.25]])chute(s,x);
+function arrow(s,off,direction,col,route=null){
+ let p=path(s,off,.031,route),yaw=angle(s,route);
+ const p2=(a,b)=>add(p,rot([a*direction,0,b],0,yaw,0));
+ tri(p2(.75,0),p2(-.22,-.60),p2(-.22,.60),col,3);
+ quad(p2(-.22,-.18),p2(-.86,-.18),p2(-.86,.18),p2(-.22,.18),col,3)
+}
+function branchChevron(s,route){
+ const p=path(s,0,.026,route),yaw=angle(s,route),q=(x,z)=>add(p,rot([x,0,z],0,yaw,0));
+ quad(q(-.72,.1),q(0,-.52),q(0,-.24),q(-.72,.40),route.color,3);
+ quad(q(0,-.52),q(.72,.1),q(.72,.40),q(0,-.24),route.color,3);
+}
+for(const f of FORKS){
+ // The colored arrows start well BEFORE the commitment line.
+ for(let s=f.at-12;s<=f.at-3;s+=3){arrow(s,-1.72,-1,f.left.color);arrow(s,1.72,1,f.right.color)}
+ // Visible central separator marking the irreversible junction.
+ for(let s=f.at-13;s<f.at;s+=2){let a=path(s,0,.04),b=path(s+1,0,.04);quad(add(a,[-.065,0,0]),add(a,[.065,0,0]),add(b,[.065,0,0]),add(b,[-.065,0,0]),C.foam,3)}
+ for(const r of [f.left,f.right]){
+  for(let s=f.at+5;s<f.end-3;s+=6)branchChevron(s,r);
+  // Short, side-mounted route signs don't obstruct the camera.
+  const ss=f.at+7,w=width(ss,r),pos=path(ss,r.side*(w+.34),1.0,r),yaw=angle(ss,r);
+  box(path(ss,r.side*(w+.34),.44,r),[.15,1.63,.16],C.steelDark,0,0,yaw);
+  box(pos,[1.1,.52,.22],r.color,0,0,yaw);
+ }
+}
+const wasteRoute=FORKS[FORKS.length-1].right;
+const bin=path(wasteRoute.fork.end,0,-.68,wasteRoute);
+const wasteBasin=add(bin,[0,-.3,-2.8]);
+box(wasteBasin,[6.5,.7,7.0],C.redDark);
+for(let side of [-1,1])box(add(wasteBasin,[side*3.15,.79,0]),[.3,1.6,7.0],C.red);
+box(add(wasteBasin,[0,.79,-3.35]),[6.4,1.6,.3],C.red);
+box(add(wasteBasin,[0,.39,0]),[6.0,.08,6.4],C.wood);
+for(let j=0;j<7;j++)sushi(add(wasteBasin,[(rand()-.5)*4,.49,(rand()-.5)*4]),j%4,.75,j);
+// Low-profile rinse sprayers and restorative visual cue.
+const rinseRoute=FORKS[1].left,rinseS=FORKS[1].at+29;
+for(let side of [-1,1]){
+ let p=path(rinseS,side*(width(rinseS,rinseRoute)+.16),1.25,rinseRoute);
+ box(add(p,[0,-.58,0]),[.26,1.4,.28],C.steelDark);
+ box(p,[.42,.28,.54],rinseRoute.color);
+ tube(p,path(rinseS,side*.95,.6,rinseRoute),.075,C.steel,10,2)
+}
+for(let i=-2;i<=2;i++){let p=path(rinseS,i*.8,.035,rinseRoute);box(p,[.25,.02,2.1],rinseRoute.color,3,0,angle(rinseS,rinseRoute))}
 function gateFrame(s){let p=path(s,0,1.5);for(let i of [-1,1]){box(add(p,[i*3.3,-.25,0]),[.7,3.2,.75],C.teal);box(add(p,[i*3.3,1.45,0]),[.95,.42,.95],C.yellow)}box(add(p,[0,1.45,0]),[7.4,.55,.7],C.yellow);for(let i=-3;i<4;i++)box(add(p,[i,.1+1.45,.36]),[.48,.45,.05],i%2===0?C.black:C.yellow)}
-for(let s of [252,265,280,297,305])gateFrame(s);
+for(let s of [549,573,587,604,616,724])gateFrame(s);
 // A genuine deep sink with rolled steel edges, faucet, bubbly water and drain.
 const end=path(FINISH,0,-1.26);let sink=[end[0],end[1],end[2]-5.9];
 box(add(sink,[0,-1.4,0]),[12.2,1.12,12.5],C.steelDark);
@@ -158,11 +284,11 @@ cyl(localIntro(4.9,1.03,2.23),.27,.15,C.red,16);
 introBox(4.9,.63,2.48,.37,.37,.025,C.white);
 // Other dining tables feed into the same flume via elevated open return chutes.
 const dropPorts=[
- {s:33,side:-1,min:"normal",c:C.yellow},{s:70,side:1,min:"easy",c:C.teal},
- {s:96,side:-1,min:"hard",c:C.pink},{s:169,side:-1,min:"normal",c:C.teal},
- {s:194,side:1,min:"easy",c:C.yellow},{s:235,side:-1,min:"hard",c:C.white},
- {s:267,side:1,min:"normal",c:C.pink},{s:312,side:-1,min:"easy",c:C.teal},
- {s:364,side:1,min:"normal",c:C.yellow},{s:373,side:-1,min:"hard",c:C.pink}
+ {s:33,side:-1,min:"normal",c:C.yellow},{s:70,side:1,min:"easy",c:C.teal},{s:96,side:-1,min:"hard",c:C.pink},
+ {s:223,side:-1,min:"normal",c:C.teal},{s:245,side:1,min:"easy",c:C.yellow},{s:267,side:-1,min:"hard",c:C.white},
+ {s:382,side:1,min:"normal",c:C.pink},{s:405,side:-1,min:"easy",c:C.teal},{s:431,side:1,min:"hard",c:C.yellow},
+ {s:557,side:1,min:"normal",c:C.pink},{s:591,side:-1,min:"easy",c:C.teal},{s:632,side:1,min:"hard",c:C.yellow},
+ {s:733,side:-1,min:"normal",c:C.teal},{s:756,side:1,min:"easy",c:C.yellow},{s:778,side:-1,min:"hard",c:C.pink}
 ];
 function returnPort(o){
  const s=o.s,side=o.side, pp=(ds,x,y)=>path(s+ds,x*side,y);
@@ -189,16 +315,13 @@ function returnPort(o){
  cyl(pp(.98,6.55,4.13),.24,.43,C.white,14,0,0,0,2,.28);
 }
 for(let o of dropPorts)returnPort(o);
-// Split static meshes along the waterway so distant scenery is culled.
-let staticChunks=[],buckets=new Map();
-for(let i=0;i<data.length;i+=30){
- let z1=-data[i+2],z2=-data[i+12],z3=-data[i+22],lo=Math.min(z1,z2,z3),hi=Math.max(z1,z2,z3);
- let id=hi-lo>45?"long":Math.floor((z1+z2+z3)/3/20);
- let arr=buckets.get(id);if(!arr){arr=[];buckets.set(id,arr)};for(let j=0;j<30;j++)arr.push(data[i+j]);
+// Upload spatial buckets and discard CPU copies before the game begins.
+let staticChunks=[];buildingStatic=false;
+for(let [id,arr] of staticBuckets){
+ let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
+ staticChunks.push({id,buf,count:arr.length/10});staticBuckets.delete(id);
 }
-let totalStaticVertices=data.length/10;data=[];
-for(let [id,arr] of buckets){let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);staticChunks.push({id,buf,count:arr.length/10});}buckets.clear();
-
+data=[];
 let dynamicBuffer=gl.createBuffer();
 function renderBuffer(buf,count){gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(let [l,n,o] of [[loc.p,3,0],[loc.n,3,3],[loc.c,3,6],[loc.m,1,9]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,40,o*4)}gl.drawArrays(gl.TRIANGLES,0,count)}
 // --- Game simulation ---
@@ -213,33 +336,37 @@ const difficulty=()=>DIFFICULTIES[selectedDifficulty];
 const enabledDrop=o=>o.min==="easy" || o.min==="normal"&&selectedDifficulty!=="easy" || o.min==="hard"&&selectedDifficulty==="hard";
 function resetDrops(){for(let o of dropPorts){Object.assign(o,{startTime:null,landed:false,ended:false,used:false,type:"incoming",lane:o.side*(.88+rand()*.66),drift:.22+rand()*.28})}}
 resetDrops();
-const keys=new Set(), game={mode:"menu",s:0,x:0,vx:0,speed:8.7,hp:3,t:0,stage:0,hop:0,hopV:0,hopCooldown:0,inv:0,shake:0,branch:false,fork:false,done:false,reason:"",bannerTimer:0,spin:0,introTime:0,introSplashed:false}, particles=[];
+const keys=new Set(), game={mode:"menu",s:0,x:0,vx:0,speed:8.7,hp:3,t:0,stage:0,hop:0,hopV:0,hopCooldown:0,inv:0,shake:0,branch:null,routeChoices:{},lastSteer:0,healed:false,done:false,reason:"",bannerTimer:0,spin:0,introTime:0,introSplashed:false}, particles=[];
 const obstacles=[
- {s:12,x:-1.25,type:"plate",c:C.yellow},{s:26,x:1.3,type:"plate",c:C.teal},{s:39,x:-.25,type:"sushi",kind:1},
- {s:53,x:1.25,type:"fall",kind:0},{s:64,x:-1.08,type:"fall",kind:3},{s:77,x:.1,type:"fall",kind:2},{s:89,x:1.2,type:"fall",kind:1},{s:100,x:-1.45,type:"fall",kind:0},{s:108,x:1.2,type:"sushi",kind:3},
- {s:125,x:.85,type:"plate",c:C.red},{s:177,x:-1.35,type:"sushi",kind:0},{s:187,x:.35,type:"plate",c:C.yellow},{s:200,x:1.05,type:"plate",c:C.teal},{s:215,x:-1.2,type:"sushi",kind:2},{s:232,x:.95,type:"plate",c:C.red},{s:241,x:-.6,type:"sushi",kind:1},
- {s:252,x:0,type:"gate",phase:0},{s:265,x:0,type:"gate",phase:2.2},{s:280,x:0,type:"gate",phase:4.1},{s:297,x:0,type:"gate",phase:.7},{s:305,x:0,type:"gate",phase:2.8},
- {s:320,x:-1.7,type:"moving",phase:.3,c:C.yellow},{s:331,x:.8,type:"moving",phase:2,c:C.teal},{s:343,x:1.0,type:"moving",phase:4.4,c:C.red},{s:354,x:-1.0,type:"moving",phase:1.2,c:C.yellow},{s:366,x:.0,type:"moving",phase:3.8,c:C.teal}
+ // Entry and falling sushi.
+ {s:12,x:-1.25,type:"plate",c:C.yellow},{s:26,x:1.3,type:"plate",c:C.teal,minDifficulty:"normal"},{s:39,x:-.25,type:"sushi",kind:1},
+ {s:53,x:1.25,type:"fall",kind:0,minDifficulty:"normal"},{s:64,x:-1.08,type:"fall",kind:3},{s:77,x:.1,type:"fall",kind:2,minDifficulty:"normal"},{s:89,x:1.2,type:"fall",kind:1,minDifficulty:"normal"},{s:100,x:-1.45,type:"fall",kind:0},{s:108,x:1.2,type:"sushi",kind:3,minDifficulty:"normal"},
+ // Only the fast route contains these hazards; either route rejoins.
+ {s:163,x:-1.1,type:"plate",c:C.yellow,route:FORKS[0].right},{s:180,x:1.0,type:"sushi",kind:0,route:FORKS[0].right,minDifficulty:"normal"},
+ // Descending bends.
+ {s:211,x:1.35,type:"plate",c:C.yellow},{s:223,x:-1.2,type:"sushi",kind:2,minDifficulty:"normal"},{s:239,x:.95,type:"plate",c:C.red},{s:251,x:-1.1,type:"fall",kind:1},{s:263,x:.9,type:"sushi",kind:3,minDifficulty:"normal"},
+ // Cleansing route is safe and slower; direct route has a plate.
+ {s:329,x:-1.15,type:"plate",c:C.teal,route:FORKS[1].right,minDifficulty:"normal"},
+ // Additional guests and mixed hazards beyond the rinse junction.
+ {s:369,x:1.30,type:"moving",phase:.3,c:C.yellow},{s:380,x:.4,type:"fall",kind:0,minDifficulty:"normal"},{s:397,x:-1.2,type:"sushi",kind:2},{s:410,x:-1.35,type:"fall",kind:3},{s:424,x:.8,type:"moving",phase:2,c:C.teal,minDifficulty:"normal"},{s:439,x:1.35,type:"plate",c:C.red},
+ // Narrow shortcut demands precision; wide lane permits greater steering range.
+ {s:499,x:.9,type:"plate",c:C.red,route:FORKS[2].left},{s:514,x:-.85,type:"plate",c:C.yellow,route:FORKS[2].left,minDifficulty:"normal"},{s:505,x:-1.2,type:"moving",phase:1.4,c:C.teal,route:FORKS[2].right,minDifficulty:"hard"},
+ // Machine area, with plenty of warning between gates.
+ {s:549,x:0,type:"gate",phase:0},{s:564,x:1.3,type:"fall",kind:0,minDifficulty:"normal"},{s:573,x:0,type:"gate",phase:2.2,minDifficulty:"normal"},{s:587,x:0,type:"gate",phase:4.1},{s:596,x:-1.45,type:"fall",kind:1,minDifficulty:"normal"},{s:604,x:0,type:"gate",phase:.7},{s:616,x:0,type:"gate",phase:2.8,minDifficulty:"hard"},
+ // Final straight, busy returning plates; the last route decision is irrevocable.
+ {s:724,x:0,type:"gate",phase:2.0,minDifficulty:"normal"},{s:739,x:-1.5,type:"moving",phase:.3,c:C.yellow},{s:744,x:1.4,type:"fall",kind:2,minDifficulty:"normal"},{s:755,x:.8,type:"moving",phase:2,c:C.teal},{s:768,x:-1.25,type:"fall",kind:0,minDifficulty:"normal"},{s:780,x:.0,type:"moving",phase:3.8,c:C.teal}
 ];
-const easyOmissions=new Set([26,53,77,89,108,125,187,215,241,265,297,331,354]);
-for(const o of obstacles)if(easyOmissions.has(o.s))o.minDifficulty="normal";
 obstacles.push(
- {s:32,x:-1.35,type:"sushi",kind:3,minDifficulty:"hard"},
- {s:59,x:-1.25,type:"fall",kind:2,minDifficulty:"hard"},
- {s:83,x:1.45,type:"sushi",kind:0,minDifficulty:"hard"},
- {s:97,x:.7,type:"plate",c:C.yellow,minDifficulty:"hard"},
- {s:120,x:-1.25,type:"sushi",kind:1,minDifficulty:"hard"},
- {s:211,x:.75,type:"plate",c:C.red,minDifficulty:"hard"},
- {s:224,x:-1.35,type:"sushi",kind:2,minDifficulty:"hard"},
- {s:288,x:1.15,type:"plate",c:C.teal,minDifficulty:"hard"},
- {s:337,x:-.9,type:"moving",phase:2.5,c:C.red,minDifficulty:"hard"},
- {s:359,x:1.1,type:"sushi",kind:3,minDifficulty:"hard"}
+ {s:32,x:-1.35,type:"sushi",kind:3,minDifficulty:"hard"},{s:59,x:-1.25,type:"fall",kind:2,minDifficulty:"hard"},{s:83,x:1.45,type:"sushi",kind:0,minDifficulty:"hard"},{s:120,x:-1.25,type:"plate",c:C.yellow,minDifficulty:"hard"},
+ {s:231,x:.75,type:"plate",c:C.red,minDifficulty:"hard"},{s:256,x:-1.35,type:"sushi",kind:2,minDifficulty:"hard"},{s:392,x:1.15,type:"plate",c:C.teal,minDifficulty:"hard"},{s:445,x:-1.1,type:"moving",phase:2.5,c:C.red,minDifficulty:"hard"},
+ {s:555,x:1.2,type:"moving",phase:1.3,c:C.yellow,minDifficulty:"hard"},{s:612,x:-1.35,type:"plate",c:C.red,minDifficulty:"hard"},{s:635,x:.8,type:"sushi",kind:3,minDifficulty:"hard"},{s:749,x:-1.2,type:"plate",c:C.yellow,minDifficulty:"hard"},{s:773,x:1.1,type:"sushi",kind:3,minDifficulty:"hard"}
 );
 obstacles.sort((a,b)=>a.s-b.s);
 const enabledObstacle=o=>!o.minDifficulty || (o.minDifficulty==="normal"&&selectedDifficulty!=="easy") || (o.minDifficulty==="hard"&&selectedDifficulty==="hard");
 let muted=false,audioCtx=null;function tone(freq,dur,vol=.045,type="sine",end=freq){if(muted)return;try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(20,end),audioCtx.currentTime+dur);g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
 function fx(kind){if(kind==="clink"){tone(780,.12,.035,"triangle",510);tone(1450,.06,.018,"sine",1000)}else if(kind==="hit"){tone(440,.12,.11,"triangle",135);tone(125,.18,.08,"sine",60)}else if(kind==="hop")tone(350,.15,.04,"sine",800);else if(kind==="splash"){tone(180,.16,.05,"triangle",80);tone(780,.09,.018,"triangle",250)}else if(kind==="checkpoint"){tone(660,.13,.035,"sine",880);setTimeout(()=>tone(910,.20,.032,"sine",1100),100)}else if(kind==="win"){tone(440,.22,.06,"triangle");setTimeout(()=>tone(660,.23,.06,"triangle"),130);setTimeout(()=>tone(880,.38,.06,"triangle"),260)}else if(kind==="lose")tone(280,.38,.06,"triangle",90)}
-let records={};try{records=JSON.parse(localStorage.getItem("sara-best-by-difficulty")||"{}")||{};const old=JSON.parse(localStorage.getItem("sara-best")||"null");if(old&&!records.normal)records.normal=old}catch(e){records={}}
+const RECORD_KEY="sara-best-long-course-v2";
+let records={};try{records=JSON.parse(localStorage.getItem(RECORD_KEY)||"{}")||{}}catch(e){records={}}
 const timeFormat=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0");
 function record(){let best=records[selectedDifficulty];return best?difficulty().label+"最佳紀錄 "+timeFormat(best.time)+" · "+"●".repeat(clamp(best.hp,0,difficulty().hp))+"○".repeat(clamp(difficulty().hp-best.hp,0,difficulty().hp)):""}
 function setPanel(content){$("panel").innerHTML=content;$("overlay").classList.remove("hidden")}
@@ -247,17 +374,17 @@ function selectDifficulty(id){if(!DIFFICULTIES[id])return;selectedDifficulty=id;
  document.querySelectorAll("[data-diff]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.diff===id)));
  $("difficultyDesc").textContent=difficulty().desc;$("bestRecord").textContent=record();game.hp=difficulty().hp;
 }
-function menu(){game.mode="menu";game.s=0;game.x=0;game.speed=8.7*difficulty().speed;game.branch=false;game.hp=difficulty().hp;game.t=0;game.stage=0;game.hop=0;game.shake=0;game.inv=0;game.spin=0;resetDrops();particles.length=0;clearInput();showHUD(false);$("cinema").classList.remove("active");$("banner").classList.remove("visible");$("pause").disabled=true;setPanel(`<div class="menu-tag"><i class="dot"></i> 水道冒險 · 3D 闖關</div><h1 class="game-name">藏壽的浮力盤</h1><div class="en-title">SARA SPLASH!</div><p class="intro">吃完的壽司盤被送進回收口。乘著水流，閃過廚餘、其他客人投入的盤子和機械閘門，找到通往洗碗槽的正確水道。</p><div class="difficulty"><label id="difficultyLabel">選擇難度</label><div class="difficulty-grid" role="group" aria-labelledby="difficultyLabel">${Object.entries(DIFFICULTIES).map(([id,d])=>`<button class="difficulty-btn" data-diff="${id}" aria-pressed="${id===selectedDifficulty}">${d.label}<small>${d.short}</small></button>`).join("")}</div><div id="difficultyDesc" class="difficulty-desc">${difficulty().desc}</div></div><div class="control-list"><span><kbd class="key">A</kbd><kbd class="key">D</kbd><b>左右轉向</b></span><span><kbd class="key">W</kbd><b>加速</b><kbd class="key">S</kbd><b>減速</b></span><span><kbd class="key">Space</kbd><b>抬起盤緣</b></span><span><kbd class="key">P</kbd><b>暫停遊戲</b></span></div><button class="primary" id="start">開始漂流</button><div class="best" id="bestRecord">${record()}</div><div class="menu-foot">六段水道 · 支援手機觸控</div>`);$("start").onclick=start;document.querySelectorAll("[data-diff]").forEach(el=>el.onclick=()=>selectDifficulty(el.dataset.diff))}
+function menu(){game.mode="menu";game.s=0;game.x=0;game.speed=8.7*difficulty().speed;game.branch=null;game.routeChoices={};game.lastSteer=0;game.healed=false;game.hp=difficulty().hp;game.t=0;game.stage=0;game.hop=0;game.shake=0;game.inv=0;game.spin=0;resetDrops();particles.length=0;clearInput();showHUD(false);$("cinema").classList.remove("active");$("banner").classList.remove("visible");$("pause").disabled=true;setPanel(`<div class="menu-tag"><i class="dot"></i> 水道冒險 · 3D 闖關</div><h1 class="game-name">藏壽的浮力盤</h1><div class="en-title">SARA SPLASH!</div><p class="intro">吃完的壽司盤被送進回收口。乘著水流，閃過廚餘、其他客人投入的盤子和機械閘門，在四種分流中做出自己的選擇，穿越更長的水道並抵達洗碗槽。</p><div class="difficulty"><label id="difficultyLabel">選擇難度</label><div class="difficulty-grid" role="group" aria-labelledby="difficultyLabel">${Object.entries(DIFFICULTIES).map(([id,d])=>`<button class="difficulty-btn" data-diff="${id}" aria-pressed="${id===selectedDifficulty}">${d.label}<small>${d.short}</small></button>`).join("")}</div><div id="difficultyDesc" class="difficulty-desc">${difficulty().desc}</div></div><div class="control-list"><span><kbd class="key">A</kbd><kbd class="key">D</kbd><b>左右轉向</b></span><span><kbd class="key">W</kbd><b>加速</b><kbd class="key">S</kbd><b>減速</b></span><span><kbd class="key">Space</kbd><b>抬起盤緣</b></span><span><kbd class="key">P</kbd><b>暫停遊戲</b></span></div><button class="primary" id="start">開始漂流</button><div class="best" id="bestRecord">${record()}</div><div class="menu-foot">十段水道 · 四種分岔 · 支援手機觸控</div>`);$("start").onclick=start;document.querySelectorAll("[data-diff]").forEach(el=>el.onclick=()=>selectDifficulty(el.dataset.diff))}
 function showHUD(show){$("hud").style.display=show?"flex":"none";$("tutorial").style.display=show?"flex":"none";$("touchControls").classList.toggle("play",show);$("driftHint").style.display="none"}
-function start(){Object.assign(game,{mode:"intro",s:-8,x:0,vx:0,speed:8.7*difficulty().speed,hp:difficulty().hp,t:0,stage:0,hop:0,hopV:0,hopCooldown:0,inv:0,shake:0,branch:false,fork:false,done:false,reason:"",bannerTimer:0,spin:0,introTime:0,introSplashed:false});for(let o of obstacles)o.used=false;resetDrops();particles.length=0;clearInput();$("pause").disabled=true;$("overlay").classList.add("hidden");showHUD(false);$("banner").classList.remove("visible");$("cinema").classList.add("active");$("cinemaCaption").textContent="收盤時間到了";viewEye=null;viewTarget=null;fx("clink")}
+function start(){Object.assign(game,{mode:"intro",s:-8,x:0,vx:0,speed:8.7*difficulty().speed,hp:difficulty().hp,t:0,stage:0,hop:0,hopV:0,hopCooldown:0,inv:0,shake:0,branch:null,routeChoices:{},lastSteer:0,healed:false,done:false,reason:"",bannerTimer:0,spin:0,introTime:0,introSplashed:false});for(let o of obstacles)o.used=false;resetDrops();particles.length=0;clearInput();$("pause").disabled=true;$("overlay").classList.add("hidden");showHUD(false);$("banner").classList.remove("visible");$("cinema").classList.add("active");$("cinemaCaption").textContent="收盤時間到了";viewEye=null;viewTarget=null;fx("clink")}
 function beginPlay(skipped=false){if(game.mode!=="intro")return;game.mode="play";game.s=0;game.x=0;game.t=0;game.vx=0;game.speed=8.7*difficulty().speed;game.hop=game.hopV=0;game.hp=difficulty().hp;clearInput();$("cinema").classList.remove("active");$("pause").disabled=false;$("hearts").innerHTML='<i class="health"></i>'.repeat(difficulty().hp);$("healthLabel").textContent="盤子耐久 · "+difficulty().label;showHUD(true);banner(stages[0].tip,"good",3.2);if(skipped){viewEye=null;viewTarget=null;particles.length=0;fx("splash");spawnSplash(path(0,0,.13),14)}updateHUD()}
 $("skipIntro").onclick=()=>beginPlay(true);
-function pause(){if(game.mode==="play"){game.mode="paused";clearInput();$("banner").classList.remove("visible");$("touchControls").classList.remove("play");setPanel(`<div class="result-title">休息一下</div><p class="result-copy">盤子正在水道中等你。</p><div class="results"><div class="result-tile"><span>目前區域</span><strong style="font-size:17px">${stages[game.stage].name}</strong></div><div class="result-tile"><span>漂流時間</span><strong>${timeFormat(game.t)}</strong></div></div><button class="primary" id="resume">繼續漂流</button><button class="secondary" id="restart">重新開始</button><button class="secondary" id="home">返回主畫面</button>`);$("resume").onclick=resume;$("restart").onclick=start;$("home").onclick=menu}else if(game.mode==="paused")resume()}
+function pause(){if(game.mode==="play"){game.mode="paused";clearInput();showSigns(false);$("banner").classList.remove("visible");$("touchControls").classList.remove("play");setPanel(`<div class="result-title">休息一下</div><p class="result-copy">盤子正在水道中等你。</p><div class="results"><div class="result-tile"><span>目前區域</span><strong style="font-size:17px">${stages[game.stage].name}</strong></div><div class="result-tile"><span>漂流時間</span><strong>${timeFormat(game.t)}</strong></div></div><button class="primary" id="resume">繼續漂流</button><button class="secondary" id="restart">重新開始</button><button class="secondary" id="home">返回主畫面</button>`);$("resume").onclick=resume;$("restart").onclick=start;$("home").onclick=menu}else if(game.mode==="paused")resume()}
 function resume(){if(game.mode!=="paused")return;game.mode="play";$("overlay").classList.add("hidden");showHUD(true);clearInput()}
-function finish(win,reason){if(game.mode!=="play")return;game.mode=win?"win":"lose";game.reason=reason;clearInput();$("pause").disabled=true;$("banner").classList.remove("visible");$("touchControls").classList.remove("play");$("tutorial").style.display="none";showSigns(false);let newBest=false,best=records[selectedDifficulty];if(win&&(!best||game.hp>best.hp||game.hp===best.hp&&game.t<best.time)){records[selectedDifficulty]={time:game.t,hp:game.hp};newBest=true;try{localStorage.setItem("sara-best-by-difficulty",JSON.stringify(records))}catch(e){}}
-fx(win?"win":"lose");if(win)spawnSplash(path(FINISH+2,0,-.1),60,C.foam);setPanel(`<div class="menu-tag"><i class="dot" style="background:${win?'#2da18e':'#e96d51'}"></i>${win?'洗碗槽抵達':'漂流中斷'} · ${difficulty().label}難度</div><div class="result-title">${win?'完美落水！':'噗通！'}</div><p class="result-copy">${win?'你成功穿越回收水道，平安抵達洗碗槽！':reason}</p><div class="results"><div class="result-tile"><span>漂流時間</span><strong>${timeFormat(game.t)}</strong></div><div class="result-tile"><span>${win?'剩餘耐久':'完成進度'}</span><strong>${win?game.hp+' / '+difficulty().hp:Math.floor(game.s/FINISH*100)+'%'}</strong></div></div>${newBest?'<div class="best">★ 新的最佳紀錄！</div>':''}<button class="primary" id="again">${win?'再漂一次':'再試一次'}</button><button class="secondary" id="back">返回主畫面</button>`);$("again").onclick=start;$("back").onclick=menu}
+function finish(win,reason){if(game.mode!=="play")return;game.mode=win?"win":"lose";game.reason=reason;clearInput();$("pause").disabled=true;$("banner").classList.remove("visible");$("touchControls").classList.remove("play");$("tutorial").style.display="none";showSigns(false);let newBest=false,best=records[selectedDifficulty];if(win&&(!best||game.hp>best.hp||game.hp===best.hp&&game.t<best.time)){records[selectedDifficulty]={time:game.t,hp:game.hp};newBest=true;try{localStorage.setItem(RECORD_KEY,JSON.stringify(records))}catch(e){}}
+fx(win?"win":"lose");if(win)spawnSplash(path(FINISH+2,0,-.1),60,C.foam);setPanel(`<div class="menu-tag"><i class="dot" style="background:${win?'#2da18e':'#e96d51'}"></i>${win?'洗碗槽抵達':'漂流中斷'} · ${difficulty().label}難度</div><div class="result-title">${win?'完美落水！':'噗通！'}</div><p class="result-copy">${win?'你成功穿越回收水道，平安抵達洗碗槽！':reason}</p><div class="results"><div class="result-tile"><span>漂流時間</span><strong>${timeFormat(game.t)}</strong></div><div class="result-tile"><span>${win?'剩餘耐久':'完成進度'}</span><strong>${win?game.hp+' / '+difficulty().hp:Math.floor(game.s/FINISH*100)+'%'}</strong></div></div>${Object.keys(game.routeChoices).length?'<div class="result-copy" style="font-size:12px">經過路線：'+FORKS.map(f=>game.routeChoices[f.id]?.label).filter(Boolean).join(" → ")+'</div>':''}${newBest?'<div class="best">★ 新的最佳紀錄！</div>':''}<button class="primary" id="again">${win?'再漂一次':'再試一次'}</button><button class="secondary" id="back">返回主畫面</button>`);$("again").onclick=start;$("back").onclick=menu}
 function banner(msg,type="",dur=2.8){$("banner").textContent=msg;$("banner").className="visible "+type;game.bannerTimer=dur}
-function updateHUD(){let percent=Math.min(100,Math.round(game.s/FINISH*100));$("stageNum").textContent=String(game.stage+1).padStart(2,"0")+" / 06";$("stageTitle").textContent=stages[game.stage].name;$("percent").textContent=percent+"%";$("bar").style.width=percent+"%";$("timer").textContent=timeFormat(game.t);$("speed").textContent="水流 "+game.speed.toFixed(1)+" m/s";[...$("hearts").children].forEach((el,i)=>el.classList.toggle("off",i>=game.hp));[...$("markers").children].forEach((el,i)=>{el.className=i===game.stage?"active":i<game.stage?"done":""})}
+function updateHUD(){let percent=Math.min(100,Math.round(game.s/FINISH*100));$("stageNum").textContent=String(game.stage+1).padStart(2,"0")+" / "+String(stages.length).padStart(2,"0");$("stageTitle").textContent=stages[game.stage].name;$("percent").textContent=percent+"%";$("bar").style.width=percent+"%";$("timer").textContent=timeFormat(game.t);$("speed").textContent="水流 "+game.speed.toFixed(1)+" m/s";[...$("hearts").children].forEach((el,i)=>el.classList.toggle("off",i>=game.hp));[...$("markers").children].forEach((el,i)=>{el.className=i===game.stage?"active":i<game.stage?"done":""})}
 function spawnSplash(p,n=12,c=C.foam){for(let i=0;i<n;i++){let a=rand()*TAU,r=.5+rand()*2.1;particles.push({p:[...p],v:[Math.cos(a)*r,.8+rand()*3,Math.sin(a)*r],life:.35+rand()*.55,max:1,c,r:.045+rand()*.075})}}
 function obstacleX(o,t){let f=difficulty().obstacleSpeed;if(o.type==="gate")return Math.sin(t*1.75*f+o.phase)*1.95;if(o.type==="moving")return clamp(o.x+Math.sin(t*1.35*f+o.phase)*1.25,-2.1,2.1);return o.x}
 // Incoming plates are independent moving hazards: slide, fall, splash, then drift.
@@ -293,7 +420,7 @@ function updateDrops(dt){
    spawnSplash(path(o.s+.36,o.lane,.16),22,C.foam);
    if(Math.abs(game.s-o.s)<18)fx("splash");
   }
-  if(q.s>FINISH+2||game.s-q.s>7){o.ended=true;continue}
+  if(q.s>FINISH+2||forkAt(q.s)||game.s-q.s>7){o.ended=true;continue}
   if(q.phase==="float"&&!o.used&&Math.abs(q.s-game.s)<1.28&&Math.abs(q.x-game.x)<1.56*difficulty().hitScale&&game.hop<.63){
    o.x=q.x;hit(o);if(game.mode!=="play")return;
   }
@@ -448,28 +575,97 @@ function updateIntro(dt){let prev=game.introTime;game.introTime=Math.min(INTRO_D
  if(game.introTime>=2.45&&rand()<dt*30)spawnSplash(path(game.s-.5,0,.10),1,C.foam);
  if(game.introTime>=INTRO_DURATION)beginPlay();
 }
-function update(dt){
-if(game.mode==="intro"){updateIntro(dt);return}
-if(game.mode!=="play")return;
-game.t+=dt;game.inv=Math.max(0,game.inv-dt);game.hopCooldown=Math.max(0,game.hopCooldown-dt);game.shake=Math.max(0,game.shake-dt);
-let steer=(keys.has("d")?1:0)-(keys.has("a")?1:0), base=8.9+(game.stage===3?1.5:game.stage===5?1:0);
-let targetSpeed=(base+(keys.has("w")?4.1:0)-(keys.has("s")?3.9:0))*difficulty().speed;
-game.speed=lerp(game.speed,targetSpeed,1-Math.exp(-dt*2.0));game.vx+=steer*12*dt;game.vx*=Math.exp(-dt*3.5);game.vx+=Math.sin(game.s*.055)*.20*dt;
-let lastS=game.s;game.s+=game.speed*dt;game.x+=game.vx*dt;
-let limit=(game.branch?2:width(game.s))-.86;if(Math.abs(game.x)>limit){game.x=Math.sign(game.x)*limit;game.vx*= -.25;game.speed*=.997}
-if(game.hopV!==0||game.hop>0){game.hop+=game.hopV*dt;game.hopV-=10.6*dt;if(game.hop<0){game.hop=game.hopV=0;spawnSplash(path(game.s,game.x,.08,game.branch),9);fx("splash")}}
-if(game.bannerTimer>0){game.bannerTimer-=dt;if(game.bannerTimer<=0)$("banner").classList.remove("visible")}
-let ix=stages.findLastIndex(st=>game.s>=st.s);if(ix!==game.stage){game.stage=ix;banner(stages[ix].tip,"good",3.4);fx("checkpoint")}
-if(!game.fork&&lastS<146&&game.s>=146){game.fork=true;game.branch=game.x>.32;if(game.branch){game.x=clamp(game.x-1.55,-1.1,1.1);banner("走錯了！水流把你帶往廚餘槽…","warn",4.5)}else{game.x=clamp(game.x+1.0,-1.8,1.8);banner("路線正確！前往洗碗槽","good",2.6);fx("checkpoint")}}
-if(game.branch){if(game.s>=181){spawnSplash(path(182,game.x,.2,true),35);finish(false,"滑錯軌道了！你被沖到了廚餘槽，下一次請在分岔口往綠色水道（左側）移動。")}}
-else{
-for(let o of obstacles){if(!enabledObstacle(o)||o.used||Math.abs(o.s-game.s)>1.25)continue;let half=o.type==="gate"?1.0:o.type==="plate"||o.type==="moving"?1.56:1.35;if(Math.abs(obstacleX(o,game.t)-game.x)<half*difficulty().hitScale&&(game.hop<.63||o.type==="gate")){hit(o);if(game.mode!=="play")break;}
-else if(game.s>o.s+.9)o.used=true}
-if(game.mode==="play")updateDrops(dt);
-if(game.mode==="play"&&game.s>=FINISH+1){game.s=FINISH+1;finish(true,"")}
+// A real choice is made at the junction plane. No route preference or attraction:
+ // any side beyond the tiny center dead-zone wins; exactly on center uses intent.
+function chooseSide(x,steer=0,vx=0,lastSteer=0){
+ if(Math.abs(x)>.055)return x<0?-1:1;
+ if(steer)return Math.sign(steer);
+ if(Math.abs(vx)>.1)return Math.sign(vx);
+ if(x!==0)return Math.sign(x);
+ return lastSteer||1;
 }
-if(rand()<dt*19)spawnSplash(path(game.s-1.2,game.x,.08,game.branch),1);
-updateHUD();
+function approachingFork(){
+ return FORKS.find(f=>!game.routeChoices[f.id]&&game.s>=f.at-31&&game.s<f.at)||null;
+}
+function routeAtPlayerS(s,preview=false){
+ const f=forkAt(s);if(!f)return null;
+ const chosen=game.routeChoices[f.id];if(chosen)return chosen;
+ if(!preview)return null;
+ const steer=(keys.has("d")?1:0)-(keys.has("a")?1:0),side=chooseSide(game.x,steer,game.vx,game.lastSteer);
+ return side<0?f.left:f.right;
+}
+function playerPath(s,off=0,rise=0,preview=false){return path(s,off,rise,routeAtPlayerS(s,preview))}
+function commitFork(f,steer,crossX){
+ const side=chooseSide(crossX,steer,game.vx,game.lastSteer),route=side<0?f.left:f.right;
+ game.routeChoices[f.id]=route;game.branch=route;
+ // Translate global lateral offset to lane-local coordinates once, then the
+ // divider physically prevents steering into the other lane.
+ const limit=Math.max(.35,width(game.s,route)-.86);
+ game.x=clamp(game.x-side*MOUTH,-limit,limit);
+ game.vx*=.68;
+ banner(route.label+"！"+(route.kind==="waste"?"已進入廚餘水道，無法返回":route.hint),route.kind==="waste"?"warn":"good",3.0);
+ if(route.kind!=="waste")fx("checkpoint");
+}
+function leaveFork(route){
+ if(route.kind==="waste"){
+  game.s=route.fork.end-.01;
+  spawnSplash(add(wasteBasin,[0,.52,0]),35);
+  finish(false,"選到了右側廚餘水道，盤子被沖進廚餘槽了！下次請選洗碗槽。");
+  return;
+ }
+ // A merge preserves the selected lane's lateral position. It never modifies
+ // the earlier choice, and the final wash branch rejoins in the center.
+ if(!route.fork.terminal)game.x+=route.side*MOUTH;
+ game.branch=null;game.x=clamp(game.x,-(width(game.s)-.86),width(game.s)-.86);
+}
+function update(dt){
+ if(game.mode==="intro"){updateIntro(dt);return}
+ if(game.mode!=="play")return;
+ game.t+=dt;game.inv=Math.max(0,game.inv-dt);game.hopCooldown=Math.max(0,game.hopCooldown-dt);game.shake=Math.max(0,game.shake-dt);
+ const steer=(keys.has("d")?1:0)-(keys.has("a")?1:0),approach=approachingFork();
+ if(steer)game.lastSteer=steer;
+ let base=8.9+(game.stage===3?1.2:game.stage===7?.6:game.stage===9?.7:0);
+ let multiplier=game.branch?game.branch.speed:1;
+ let targetSpeed=(base+(keys.has("w")?4.1:0)-(keys.has("s")?3.9:0))*difficulty().speed*multiplier;
+ game.speed=lerp(game.speed,targetSpeed,1-Math.exp(-dt*2.0));
+ // Faster lateral response near junctions, with no center-seeking bias.
+ game.vx+=steer*(approach?21:17.5)*dt;game.vx*=Math.exp(-dt*3.7);
+ if(!approach&&!game.branch)game.vx+=Math.sin(game.s*.055)*.17*dt;
+ let lastS=game.s,lastX=game.x;game.s+=game.speed*dt;game.x+=game.vx*dt;
+ if(game.bannerTimer>0){game.bannerTimer-=dt;if(game.bannerTimer<=0)$("banner").classList.remove("visible")}
+ let ix=stages.findLastIndex(st=>game.s>=st.s);
+ if(ix!==game.stage){game.stage=ix;banner(stages[ix].tip,"good",3.2);fx("checkpoint")}
+ // Crossing interpolation uses the actual plate coordinate at the split,
+ // including any steering applied this frame. Never auto-select the good path.
+ for(const f of FORKS){
+  if(!game.routeChoices[f.id]&&lastS<f.at&&game.s>=f.at){
+   const t=clamp((f.at-lastS)/Math.max(.0001,game.s-lastS),0,1);
+   commitFork(f,steer,lerp(lastX,game.x,t));break;
+  }
+ }
+ if(game.branch&&game.branch.kind==="heal"&&!game.healed&&lastS<rinseS&&game.s>=rinseS){
+  game.healed=true;let prev=game.hp;game.hp=Math.min(difficulty().hp,game.hp+1);
+  spawnSplash(path(game.s,game.x,.35,game.branch),22,rinseRoute.color);
+  banner(game.hp>prev?"清洗完成！耐久 +1":"清洗完成！耐久已滿","good",2.7);fx("checkpoint")
+ }
+ if(game.branch&&game.s>=game.branch.fork.end){leaveFork(game.branch);if(game.mode!=="play"){updateHUD();return}}
+ const limit=Math.max(.35,width(game.s,game.branch)-.86);
+ if(Math.abs(game.x)>limit){game.x=Math.sign(game.x)*limit;game.vx*= -.20;game.speed*=.997}
+ if(game.hopV!==0||game.hop>0){
+  game.hop+=game.hopV*dt;game.hopV-=10.6*dt;
+  if(game.hop<0){game.hop=game.hopV=0;spawnSplash(path(game.s,game.x,.08,game.branch),9);fx("splash")}
+ }
+ // Only obstacles in the selected physical lane can hit the plate.
+ for(const o of obstacles){
+  if(!enabledObstacle(o)||o.used||(o.route||null)!==game.branch||Math.abs(o.s-game.s)>1.25)continue;
+  let half=o.type==="gate"?1.0:o.type==="plate"||o.type==="moving"?1.56:1.35;
+  if(Math.abs(obstacleX(o,game.t)-game.x)<half*difficulty().hitScale&&(game.hop<.63||o.type==="gate")){hit(o);if(game.mode!=="play")break}
+  else if(game.s>o.s+.9)o.used=true;
+ }
+ if(game.mode==="play")updateDrops(dt);
+ if(game.mode==="play"&&!game.branch&&game.s>=FINISH+1){game.s=FINISH+1;finish(true,"")}
+ if(rand()<dt*19)spawnSplash(playerPath(game.s-1.2,game.x,.08),1);
+ updateHUD();
 }
 // --- Dynamic visuals ---
 function drawOval(pos,rx,rz,col,mat=3){let seg=24;for(let i=0;i<seg;i++){let a=i*TAU/seg,b=(i+1)*TAU/seg;tri(pos,add(pos,[Math.cos(b)*rx,0,Math.sin(b)*rz]),add(pos,[Math.cos(a)*rx,0,Math.sin(a)*rz]),col,mat,[0,1,0])}}
@@ -489,16 +685,40 @@ function drawIntroHand(t,q){
 function drawDynamic(t,dt,viewS){data=[];
  // Driftwood, foam, and directional water streaks in the visible channel.
  let center=Math.floor(viewS/3)*3;
- for(let s=center-12;s<center+92;s+=3){if(s<-15||s>FINISH)continue;for(let q=0;q<2;q++){let z=s+((t*(1.5+q*.2)+s*.83+q*1.2)%3+3)%3;let w=width(z);let x=Math.sin(s*1.15+q*2.31)*w*.76;let p=path(z,x,.016);let length=.8+.4*Math.sin(s*1.21+q);quad(add(p,[-.05,0,length]),add(p,[.08,0,length*.8]),add(p,[.10,0,-length*.5]),add(p,[-.02,0,-length*.5]),C.foam,1,[0,1,0]);if((Math.floor(s/3)+q)%3===0)waterRing(path(z,x+.15,.018),.16,.028,C.foam)}}
- for(let o of obstacles){if(!enabledObstacle(o)||o.s<viewS-13||o.s>viewS+100)continue;let x=obstacleX(o,game.mode==="menu"?t:game.t), pos=path(o.s,x,.10);if(o.type==="plate"||o.type==="moving"){drawOval(path(o.s,x,.023),.87,.75,[.25,.57,.61],1);plate(add(pos,[0,.04+.025*Math.sin(t*3+o.s),0]),.81,o.c,.04*Math.sin(t*3+o.s),.07, t*.2)}
- else if(o.type==="gate"){let top=path(o.s,x,1.5);tube(add(top,[0,1.2,0]),add(top,[0,-.85,0]),.125,C.steelDark,9);box(path(o.s,x,.63),[1.65,1.3,.64],C.red,0,.03,angle(o.s));box(path(o.s,x,1.24),[1.8,.22,.77],C.yellow,0,0,angle(o.s));for(let k of [-.54,0,.54])box(add(path(o.s,x,.68),[k,0,.34]),[.24,1.08,.035],C.yellow,0,-.21,angle(o.s));waterRing(path(o.s,x,.027),.95,.045,C.foam)}
- else{let h=o.type==="fall"?Math.min(6.75,fallHeight(o,viewS)):0;if(h>0){drawOval(path(o.s,x,.022),.78,.55,[.28,.53,.54],1);waterRing(path(o.s,x,.026),1.09,.075,C.yellow)}if(h<.1)waterRing(path(o.s,x,.027),.74,.045,C.foam);sushi(add(pos,[0,h,0]),o.kind, o.type==="fall"?1:.92,angle(o.s)+Math.sin(o.s)*.7);}
+ for(let s=center-12;s<center+92;s+=3){
+  if(s<-15||s>FINISH)continue;
+  for(let q=0;q<2;q++){
+   let z=s+((t*(1.5+q*.2)+s*.83+q*1.2)%3+3)%3,f=forkAt(z),routes=f?[f.left,f.right]:[null];
+   for(const route of routes){
+    let w=width(z,route),x=Math.sin(s*1.15+q*2.31)*w*.76,p=path(z,x,.016,route),length=.8+.4*Math.sin(s*1.21+q);
+    quad(add(p,[-.05,0,length]),add(p,[.08,0,length*.8]),add(p,[.10,0,-length*.5]),add(p,[-.02,0,-length*.5]),C.foam,1,[0,1,0]);
+    if((Math.floor(s/3)+q)%3===0)waterRing(path(z,x+.15,.018,route),.16,.028,C.foam);
+   }
+  }
+ }
+ for(const o of obstacles){
+  if(!enabledObstacle(o)||o.s<viewS-13||o.s>viewS+100)continue;
+  let r=o.route||null,x=obstacleX(o,game.mode==="menu"?t:game.t),pos=path(o.s,x,.10,r);
+  if(o.type==="plate"||o.type==="moving"){
+   drawOval(path(o.s,x,.023,r),.87,.75,[.25,.57,.61],1);plate(add(pos,[0,.04+.025*Math.sin(t*3+o.s),0]),.81,o.c,.04*Math.sin(t*3+o.s),.07,t*.2);
+  }else if(o.type==="gate"){
+   let top=path(o.s,x,1.5,r);tube(add(top,[0,1.2,0]),add(top,[0,-.85,0]),.125,C.steelDark,9);
+   box(path(o.s,x,.63,r),[1.65,1.3,.64],C.red,0,.03,angle(o.s,r));
+   box(path(o.s,x,1.24,r),[1.8,.22,.77],C.yellow,0,0,angle(o.s,r));
+   for(let k of [-.54,0,.54])box(add(path(o.s,x,.68,r),[k,0,.34]),[.24,1.08,.035],C.yellow,0,-.21,angle(o.s,r));
+   waterRing(path(o.s,x,.027,r),.95,.045,C.foam);
+  }else{
+   let h=o.type==="fall"?Math.min(6.75,fallHeight(o,viewS)):0;
+   if(h>0){drawOval(path(o.s,x,.022,r),.78,.55,[.28,.53,.54],1);waterRing(path(o.s,x,.026,r),1.09,.075,C.yellow)}
+   if(h<.1)waterRing(path(o.s,x,.027,r),.74,.045,C.foam);
+   sushi(add(pos,[0,h,0]),o.kind,o.type==="fall"?1:.92,angle(o.s,r)+Math.sin(o.s)*.7);
+  }
  }
  // Orange landing marker appears while another guest's dish is overhead.
  if(game.mode!=="menu"&&game.mode!=="intro"){
   for(let o of dropPorts){
    if(!enabledDrop(o)||o.startTime===null||o.ended)continue;
-   let q=dropPose(o);if(!q||q.s<viewS-13||q.s>viewS+65)continue;
+   let q=dropPose(o);if(!q||forkAt(q.s)||q.s<viewS-13||q.s>viewS+65)continue;
    if(q.phase!=="float"){
     let landing=path(o.s+.36,o.lane,.03),pulse=.045+.024*Math.sin(game.t*13);
     drawOval(path(o.s+.36,o.lane,.021),.86,.74,[.35,.56,.54],1);
@@ -515,9 +735,18 @@ function drawDynamic(t,dt,viewS){data=[];
   }
  }
  // Waterwheel paddles visibly rotate above the descending channel.
- if(viewS>160&&viewS<252){for(let s of [192,222]){let p=path(s,3.7,1.6);tube(add(p,[0,0,1.65]),add(p,[0,0,-1.65]),.21,C.steelDark,12);for(let j=0;j<8;j++){let a=t*1.5+j*TAU/8;let v=add(p,[Math.cos(a)*1.31,Math.sin(a)*1.31,0]);box(v,[1.05,.24,2.4],C.yellow,0,a);}cyl(p,.43,2.8,C.teal,18,Math.PI/2)}}
+ for(let s of [217,250,390,431,563,598])if(Math.abs(viewS-s)<100){let p=path(s,4.6,1.6);tube(add(p,[0,0,1.65]),add(p,[0,0,-1.65]),.21,C.steelDark,12);for(let j=0;j<8;j++){let a=t*1.5+j*TAU/8;let v=add(p,[Math.cos(a)*1.31,Math.sin(a)*1.31,0]);box(v,[1.05,.24,2.4],C.yellow,0,a);}cyl(p,.43,2.8,C.teal,18,Math.PI/2)}
+ // The restorative side channel has gently animated rinsing jets.
+ if(Math.abs(viewS-rinseS)<95){
+  for(let side of [-1,1])for(let j=0;j<9;j++){
+   let u=((t*1.3+j/9)%1+1)%1;
+   let x=lerp(side*width(rinseS,rinseRoute),side*.45,u),h=.10+1.05*(1-u*u);
+   ball(path(rinseS+(j%3-1)*.32,x,h,rinseRoute),.085,C.foam,[.75,1,.75],7,4,1);
+  }
+  waterRing(path(rinseS,0,.022,rinseRoute),.9+.22*Math.sin(t*4),.055,C.foam);
+ }
  // Faucet and bubbly wash basin.
- if(viewS>310){let p=add(sink,[0,2.2,-2.9]);cyl(p,.26,5.15,C.water,13,0,0,0,1);for(let i=0;i<16;i++){let a=i*2.4+t*.2,r=1.2+(i%4)*.85;let b=add(sink,[Math.cos(a)*r,-.29+.1*Math.sin(t*3+i),Math.sin(a)*r]);ball(b,.14+(i%3)*.07,C.foam,[1,.7,1],8,5);waterRing(add(b,[0,-.08,0]),.38,.04,C.foam)}}
+ if(viewS>FINISH-92){let p=add(sink,[0,2.2,-2.9]);cyl(p,.26,5.15,C.water,13,0,0,0,1);for(let i=0;i<16;i++){let a=i*2.4+t*.2,r=1.2+(i%4)*.85;let b=add(sink,[Math.cos(a)*r,-.29+.1*Math.sin(t*3+i),Math.sin(a)*r]);ball(b,.14+(i%3)*.07,C.foam,[1,.7,1],8,5);waterRing(add(b,[0,-.08,0]),.38,.04,C.foam)}}
  if(game.mode==="intro"){
   const q=introPose(game.introTime);
   plate(q.pos,1.05,C.red,q.rx,q.rz,q.ry);
@@ -527,20 +756,35 @@ function drawDynamic(t,dt,viewS){data=[];
   if(game.introTime>2.45){let rr=clamp((game.introTime-2.45)*.8+.25,.25,1.7);waterRing(path(q.s,0,.025),rr,.035,C.foam);waterRing(path(q.s-.6,0,.03),.4,.035,C.foam)}
  }else{
  let ps=game.mode==="menu"?0:game.s,px=game.mode==="menu"?0:game.x;
- let playerP=path(ps,px,.16+game.hop+.028*Math.sin(t*4.2),game.branch);
+ let playerP=playerPath(ps,px,.16+game.hop+.028*Math.sin(t*4.2));
  if(game.mode==="menu"){playerP=path(3.2,.65,.24+.045*Math.sin(t*3.5));}
  if(game.mode==="win")playerP=add(sink,[0,.15,-.2]);
+ if(game.mode==="lose"&&game.branch?.kind==="waste")playerP=add(wasteBasin,[0,.59,0]);
  if(game.mode==="lose"&&game.hp<=0){let p=playerP;for(let i=0;i<7;i++)ball(add(p,[Math.cos(i*TAU/7)*.77,.06,Math.sin(i*TAU/7)*.77]),.29,C.red,[1,.15,.72],6,3)}
- else{if(game.inv<=0||Math.floor(game.inv*12)%2===0){let rz=clamp(-game.vx*.085,-.38,.38),rx=-game.hop*.14+.05*Math.sin(t*4);drawOval(add(playerP,[0,-game.hop-.12,0]),.93,.84,[.24,.56,.59],1);plate(playerP,1.05,C.red,rx,rz,angle(ps)+game.spin*.2)}}
- if(game.mode!=="lose"){for(let j=1;j<6;j++){let p=path(ps-j*.45,px,.028,game.branch),r=.22+j*.095;waterRing(p,r,.025,C.foam)}}
+ else{if(game.inv<=0||Math.floor(game.inv*12)%2===0){let rz=clamp(-game.vx*.085,-.38,.38),rx=-game.hop*.14+.05*Math.sin(t*4);drawOval(add(playerP,[0,-game.hop-.12,0]),.93,.84,[.24,.56,.59],1);plate(playerP,1.05,C.red,rx,rz,angle(ps,routeAtPlayerS(ps))+game.spin*.2)}}
+ if(game.mode!=="lose"){for(let j=1;j<6;j++){let p=playerPath(ps-j*.45,px,.028),r=.22+j*.095;waterRing(p,r,.025,C.foam)}}
  }
  for(let i=particles.length-1;i>=0;i--){let o=particles[i];if(game.mode!=="paused"){o.life-=dt;o.p=add(o.p,mul(o.v,dt));o.v[1]-=6*dt;}if(o.life<=0){particles.splice(i,1);continue}ball(o.p,o.r*Math.min(1,o.life*3),o.c,[1,1,1],6,4)}
 }
-function showSigns(show,vp){for(let [id,branch] of [["leftSign",false],["rightSign",true]]){let el=$(id);if(!show){el.style.display="none";continue}let p=project(path(153,0,3.15,branch),vp);if(p.w>0&&p.x>30&&p.x<innerWidth-30&&p.y>80&&p.y<innerHeight*.86){el.style.display="block";el.style.left=p.x+"px";el.style.top=p.y+"px"}else el.style.display="none"}}
+let displayedFork=null;
+function showSigns(show){
+ const f=show&&game.mode==="play"?approachingFork():null;
+ $("routeSigns").classList.toggle("active",!!f);
+ if(!f){displayedFork=null;return}
+ if(displayedFork!==f){
+  for(const [id,r] of [["leftSign",f.left],["rightSign",f.right]]){
+   const el=$(id);el.style.background=r.sign;
+   el.querySelector("span").textContent=r.label;el.querySelector("small").textContent=r.hint;
+  }
+  displayedFork=f;
+ }
+ const steer=(keys.has("d")?1:0)-(keys.has("a")?1:0),side=chooseSide(game.x,steer,game.vx,game.lastSteer);
+ $("leftSign").classList.toggle("selected",side===-1);$("rightSign").classList.toggle("selected",side===1);
+}
 let last=performance.now(),ambient=0,viewEye=null,viewTarget=null;
 function frame(now){let dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;ambient+=dt;update(dt);
 let s=game.mode==="menu"?0:game.s;
-let isMenu=game.mode==="menu",mobile=innerWidth<730,camBack=mobile?9.7:8.1,camHigh=mobile?5.7:4.8;let pivot=path(s,game.x*.48,0,game.branch),back=path(s-camBack,game.x*.34,camHigh,game.branch),target=path(s+11.5,game.x*.2,.15,game.branch);
+let isMenu=game.mode==="menu",mobile=innerWidth<730,camBack=mobile?9.7:8.1,camHigh=mobile?5.7:4.8;let pivot=playerPath(s,game.x*.48,0),back=playerPath(s-camBack,game.x*.34,camHigh),target=playerPath(s+11.5,game.x*.2,.15,true);
 // Hero view offsets the return channel to the right of the title panel.
 if(isMenu){back=path(-8,mobile?-.4:-6.2,mobile?7.9:7.1);target=path(14,mobile?0:-3.8,.3);viewEye=null;viewTarget=null}
 if(game.mode==="intro"){
@@ -551,10 +795,11 @@ if(game.mode==="intro"){
  back=closeEye.map((v,i)=>lerp(v,followEye[i],follow));target=closeTarget.map((v,i)=>lerp(v,followTarget[i],follow));
 }
 if(game.mode==="win"){back=add(sink,[9,8,13]);target=add(sink,[0,-.3,0])}
+if(game.mode==="lose"&&game.branch?.kind==="waste"){back=path(game.branch.fork.end-8,0,5.9,game.branch);target=add(wasteBasin,[0,.5,0])}
 if(!viewEye||Math.hypot(...sub(viewEye,back))>35){viewEye=back;viewTarget=target}else if(game.mode!=="paused"){let f=1-Math.exp(-dt*8);viewEye=viewEye.map((x,i)=>lerp(x,back[i],f));viewTarget=viewTarget.map((x,i)=>lerp(x,target[i],f))}
 let eye=add(viewEye,[game.shake*Math.sin(ambient*55)*.75,game.shake*Math.cos(ambient*39)*.45,0]);
 let ratio=Math.min(devicePixelRatio||1,1.5);let w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
-let vp=matMul(perspective((mobile?66:58)*Math.PI/180,w/Math.max(h,1),.15,130),viewMat(eye,viewTarget));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(loc.vp,false,vp);gl.uniform3fv(loc.eye,eye);gl.uniform1f(loc.time,game.mode==="paused"?game.t:ambient);for(let ch of staticChunks)if(ch.id==="long"||(ch.id*20+20>s-camBack-22&&ch.id*20<s+110))renderBuffer(ch.buf,ch.count);drawDynamic(ambient,dt,s);gl.bindBuffer(gl.ARRAY_BUFFER,dynamicBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);renderBuffer(dynamicBuffer,data.length/10);showSigns(game.mode==="play"&&!game.fork&&s>116&&s<146,vp);requestAnimationFrame(frame)}
+let vp=matMul(perspective((mobile?66:58)*Math.PI/180,w/Math.max(h,1),.15,130),viewMat(eye,viewTarget));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(loc.vp,false,vp);gl.uniform3fv(loc.eye,eye);gl.uniform1f(loc.time,game.mode==="paused"?game.t:ambient);for(let ch of staticChunks)if(ch.id==="long"||(ch.id*20+20>s-camBack-22&&ch.id*20<s+110))renderBuffer(ch.buf,ch.count);drawDynamic(ambient,dt,s);gl.bindBuffer(gl.ARRAY_BUFFER,dynamicBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);renderBuffer(dynamicBuffer,data.length/10);showSigns(game.mode==="play");requestAnimationFrame(frame)}
 menu();requestAnimationFrame(frame);
 </script>
 </body>
